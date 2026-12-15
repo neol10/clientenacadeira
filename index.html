@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Cliente na Cadeira — Gerador de Artes</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
   body { font-family: 'Poppins', system-ui, sans-serif; background: linear-gradient(160deg,#fdf3f6,#f7e8f3 55%,#efe4fb); color: #4a2b3a; min-height: 100vh; padding: 26px 16px 56px; }
   .wrap { max-width: 1060px; margin: 0 auto; }
   h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 700; color: #7a2e52; }
@@ -22,11 +25,11 @@
   .card h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #7a2e52; margin-bottom: 4px; }
   .dica { font-size: 13px; color: #a97b90; margin-top: 4px; }
   label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: #b06a8a; margin: 16px 0 6px; font-weight: 600; }
-  input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid #ecc9d8; background: #fff; color: #4a2b3a; font-size: 16px; font-family: inherit; }
+  input, select, textarea { width: 100%; min-width: 0; padding: 12px 14px; border-radius: 14px; border: 1px solid #ecc9d8; background: #fff; color: #4a2b3a; font-size: 16px; font-family: inherit; }
   input:focus, select:focus, textarea:focus { outline: 2px solid #e58bb4; border-color: transparent; }
   textarea { min-height: 80px; resize: vertical; }
-  .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .dois { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   @media (max-width: 520px) { .dois, .tres { grid-template-columns: 1fr; } }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .chip { width: auto; flex: 0 0 auto; padding: 9px 16px; border-radius: 999px; border: 1px solid #ecc9d8; background: #fff; cursor: pointer; font-size: 14px; color: #7a2e52; font-family: inherit; }
@@ -57,12 +60,12 @@
     .preview-acoes button { margin: 0; padding: 13px 10px; font-size: 14px; }
     .preview .nota { display: none; }
     .card { padding: 16px 14px 18px; border-radius: 18px; }
-    .picker { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
-    .picker.compacto { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+    .picker { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+    .picker.compacto { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
     .pick { padding: 11px 12px; font-size: 14px; }
     .escreva { padding: 2px 12px 14px; }
   }
-  @media (max-width: 520px) { .tres { grid-template-columns: 1fr; } .dois { grid-template-columns: 1fr 1fr; gap: 10px; } }
+  @media (max-width: 520px) { .tres { grid-template-columns: 1fr; } .dois { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } input, textarea { padding: 12px 11px; } }
   canvas { width: 100%; max-width: 440px; border-radius: 24px; display: block; margin: 0 auto; box-shadow: 0 26px 60px rgba(122,46,82,.28); background: #fff; }
   button { width: 100%; margin-top: 14px; padding: 16px; border: 0; border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .baixar { background: linear-gradient(90deg,#c24d84,#9b4dca); color: #fff; }
@@ -92,15 +95,22 @@
   body.escuro canvas { box-shadow: 0 26px 60px rgba(0,0,0,.75); }
   select.oculto { display: none; }
   .grupo-label { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: #b06a8a; font-weight: 700; margin: 14px 0 8px; }
-  .picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
+  .picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 9px; }
   .picker.compacto { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
-  .pick { width: auto; margin: 0; text-align: left; padding: 12px 14px; border-radius: 16px; border: 1.5px solid #ecc9d8; background: #fff; color: #6d2547; font-size: 15px; font-weight: 600; cursor: pointer; transition: all .15s; }
+  .pick { width: auto; min-width: 0; margin: 0; text-align: left; padding: 12px 14px; overflow-wrap: break-word; hyphens: auto; line-height: 1.3; border-radius: 16px; border: 1.5px solid #ecc9d8; background: #fff; color: #6d2547; font-size: 15px; font-weight: 600; cursor: pointer; transition: all .15s; }
   .pick small { display: block; font-weight: 400; font-size: 12px; color: #a97b90; margin-top: 3px; line-height: 1.35; }
   .pick:hover { border-color: #e58bb4; transform: translateY(-1px); }
   .pick.ativo { background: linear-gradient(135deg,#c24d84,#9b4dca); color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(194,77,132,.35); }
   .pick.ativo small { color: rgba(255,255,255,.85); }
   .escreva { background: linear-gradient(135deg,#fff5f9,#fdf0fa); border: 1.5px dashed #e58bb4; border-radius: 18px; padding: 4px 16px 16px; margin-top: 18px; }
   .escreva input { font-size: 18px; padding: 14px 16px; }
+  .preview canvas { cursor: zoom-in; }
+  .zoom-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(8,8,10,.96); display: none; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+  .zoom-overlay.aberto { display: flex; }
+  .zoom-overlay img { max-width: 94vw; max-height: 92vh; border-radius: 16px; transform-origin: center; user-select: none; -webkit-user-drag: none; }
+  .zoom-botoes { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px; z-index: 101; display: flex; gap: 8px; }
+  .zoom-botoes button { width: 48px; height: 48px; margin: 0; padding: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 22px; border: 1px solid rgba(255,255,255,.35); }
+  .zoom-dica { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); left: 0; right: 0; text-align: center; color: rgba(255,255,255,.75); font-size: 13px; z-index: 101; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -325,7 +335,7 @@ Sábado — 10h</textarea>
     </div>
 
     <div class="preview">
-      <canvas id="arte" width="1080" height="1920"></canvas>
+      <canvas id="arte" width="1080" height="1920" title="Toque para ampliar"></canvas>
       <div class="preview-acoes">
         <button class="baixar" id="baixar">Baixar arte em PNG</button>
         <button class="secundario" id="copiarLegenda">Copiar legenda pronta para esse post</button>
@@ -333,6 +343,15 @@ Sábado — 10h</textarea>
       </div>
     </div>
   </div>
+</div>
+<div class="zoom-overlay" id="zoomOverlay">
+  <img id="zoomImg" alt="Arte ampliada">
+  <div class="zoom-botoes">
+    <button type="button" id="zoomMenos" aria-label="Diminuir">−</button>
+    <button type="button" id="zoomMais" aria-label="Ampliar">+</button>
+    <button type="button" id="zoomFechar" aria-label="Fechar">✕</button>
+  </div>
+  <p class="zoom-dica">Pinça para ampliar · arraste para mover · toque duplo alterna o zoom</p>
 </div>
 <script>
 const MODELOS = {
@@ -847,6 +866,55 @@ $('copiarLegenda').onclick = async () => {
 };
 
 try { desenhar(); } catch (e) {}
+
+// ---- ampliar a previa (toque/clique na arte) ----
+(function () {
+  const overlay = $('zoomOverlay'), img = $('zoomImg');
+  let escala = 1, tx = 0, ty = 0;
+  const aplicar = () => { img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + escala + ')'; };
+  const limitar = () => { escala = Math.min(5, Math.max(1, escala)); if (escala === 1) { tx = 0; ty = 0; } aplicar(); };
+  canvas.addEventListener('click', () => {
+    try { desenhar(); } catch (e) {}
+    img.src = canvas.toDataURL('image/png');
+    escala = 1; tx = 0; ty = 0; aplicar();
+    overlay.classList.add('aberto');
+    document.body.style.overflow = 'hidden';
+  });
+  const fechar = () => { overlay.classList.remove('aberto'); document.body.style.overflow = ''; };
+  $('zoomFechar').onclick = fechar;
+  $('zoomMais').onclick = () => { escala *= 1.4; limitar(); };
+  $('zoomMenos').onclick = () => { escala /= 1.4; limitar(); };
+  overlay.addEventListener('wheel', e => { e.preventDefault(); escala *= e.deltaY < 0 ? 1.12 : 0.89; limitar(); }, { passive: false });
+  const pontos = new Map(); let distInicial = 0, escalaInicial = 1, ultimoToque = 0;
+  overlay.addEventListener('pointerdown', e => {
+    if (e.target.closest('.zoom-botoes')) return;
+    overlay.setPointerCapture(e.pointerId);
+    pontos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pontos.size === 2) {
+      const [a, b] = [...pontos.values()];
+      distInicial = Math.hypot(a.x - b.x, a.y - b.y); escalaInicial = escala;
+    }
+    const agora = Date.now();
+    if (pontos.size === 1 && agora - ultimoToque < 320) { escala = escala > 1 ? 1 : 2.4; limitar(); }
+    ultimoToque = agora;
+  });
+  overlay.addEventListener('pointermove', e => {
+    if (!pontos.has(e.pointerId)) return;
+    const anterior = pontos.get(e.pointerId);
+    pontos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pontos.size === 2 && distInicial > 0) {
+      const [a, b] = [...pontos.values()];
+      escala = escalaInicial * Math.hypot(a.x - b.x, a.y - b.y) / distInicial;
+      limitar();
+    } else if (pontos.size === 1 && escala > 1) {
+      tx += e.clientX - anterior.x; ty += e.clientY - anterior.y; aplicar();
+    }
+  });
+  const soltar = e => { pontos.delete(e.pointerId); if (pontos.size < 2) distInicial = 0; };
+  overlay.addEventListener('pointerup', soltar);
+  overlay.addEventListener('pointercancel', soltar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+})();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { desenhar(); } catch (e) {} });
 </script>
 <script>
