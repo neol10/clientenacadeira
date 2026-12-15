@@ -217,6 +217,10 @@
         <li>Planilha de precificação</li>
         <li>Checklist perfil que vende</li>
       </ul>
+      <label id="bump" style="display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fdeef4;border:2px dashed #f06ba8;border-radius:16px;padding:16px;margin:0 0 20px;cursor:pointer">
+        <input type="checkbox" id="bump-check" style="width:22px;height:22px;margin-top:2px;accent-color:#c73a74;flex:none">
+        <span style="font-size:14.5px;color:#6d2547"><b>Sim, quero adicionar os Prompts Ilimitados do Estúdio NEWNEO</b> — 133 estilos e 103 atividades de vídeo pra criar foto e vídeo de divulgação do seu studio. <s style="color:#b08a9c">R$ 14,99</s> <b style="color:#c73a74">por apenas +R$ 9,90</b> nesta compra.</span>
+      </label>
       <a class="cta" data-checkout href="#preco">Quero garantir o meu</a>
       <span class="cta-nota" style="color:#8a5a70">Pix ou cartão · Acesso imediato após o pagamento</span>
     </div>
@@ -251,9 +255,16 @@
 <script>
   // Link do checkout InfinitePay (preencher ao criar o produto)
   var CHECKOUT_URL = 'https://loja.infinitepay.io/newneo/nhi4108-cliente-na-cadeira-kit-completo';
+  var CHECKOUT_COMBO_URL = 'https://loja.infinitepay.io/newneo/ehr7116-cliente-na-cadeira-prompts-ilimitados';
+  var bumpCheck = document.getElementById('bump-check');
+  function checkoutAtual() { return (bumpCheck && bumpCheck.checked && CHECKOUT_COMBO_URL) ? CHECKOUT_COMBO_URL : CHECKOUT_URL; }
+  if (bumpCheck) bumpCheck.addEventListener('change', function () {
+    var por = document.querySelector('.preco-card .por');
+    if (por) por.innerHTML = bumpCheck.checked ? '<small>R$</small> 36<small>,90</small>' : '<small>R$</small> 27';
+  });
   document.querySelectorAll('[data-checkout]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      if (CHECKOUT_URL) { e.preventDefault(); window.location.href = CHECKOUT_URL; }
+      var url = checkoutAtual(); if (url) { e.preventDefault(); window.location.href = url; }
     });
   });
 </script>
