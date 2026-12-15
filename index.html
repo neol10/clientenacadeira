@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cliente na Cadeira — Gerador de Artes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', system-ui, sans-serif; background: linear-gradient(160deg,#fdf3f6,#f7e8f3 55%,#efe4fb); color: #4a2b3a; min-height: 100vh; padding: 26px 16px 56px; }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 36px; font-weight: 700; color: #7a2e52; }
+  h1 span { font-family: 'Great Vibes', cursive; font-weight: 400; color: #c24d84; font-size: 44px; }
+  .sub { color: #8a5a70; margin: 4px 0 24px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: 1fr 440px; gap: 28px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: rgba(255,255,255,.85); border: 1px solid #f3d3e0; border-radius: 22px; padding: 20px 22px 24px; box-shadow: 0 18px 44px rgba(194,77,132,.12); margin-bottom: 18px; }
+  .card h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #7a2e52; margin-bottom: 4px; }
+  .dica { font-size: 13px; color: #a97b90; margin-top: 4px; }
+  label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: #b06a8a; margin: 16px 0 6px; font-weight: 600; }
+  input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid #ecc9d8; background: #fff; color: #4a2b3a; font-size: 16px; font-family: inherit; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #e58bb4; border-color: transparent; }
+  textarea { min-height: 80px; resize: vertical; }
+  .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 520px) { .dois, .tres { grid-template-columns: 1fr; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip { width: auto; flex: 0 0 auto; padding: 9px 16px; border-radius: 999px; border: 1px solid #ecc9d8; background: #fff; cursor: pointer; font-size: 14px; color: #7a2e52; font-family: inherit; }
+  .chip.ativo { background: #c24d84; color: #fff; border-color: #c24d84; }
+  .temas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .tema { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,.18); cursor: pointer; }
+  .tema.ativo { outline: 3px solid #c24d84; }
+  .tema-nome { font-size: 13px; color: #8a5a70; margin-top: 8px; }
+  input[type=range] { padding: 0; accent-color: #c24d84; }
+  input[type=color] { padding: 4px; height: 48px; cursor: pointer; }
+  details summary { cursor: pointer; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #7a2e52; font-weight: 700; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: '  ▾'; color: #c24d84; font-size: 16px; }
+  .preview { position: sticky; top: 16px; align-self: start; }
+  @media (max-width: 860px) {
+    body { padding: 14px 10px 40px; }
+    h1 { font-size: 27px; } h1 span { font-size: 33px; }
+    #modoEscuro { padding: 9px 13px; font-size: 13px; }
+    .sub { font-size: 13px; margin-bottom: 14px; }
+    .grid { display: flex; flex-direction: column; gap: 14px; }
+    .preview { order: -1; top: 8px; z-index: 30; display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+      border: 1.5px solid #f3d3e0; border-radius: 20px; padding: 10px 12px;
+      box-shadow: 0 14px 34px rgba(122,46,82,.20); }
+    body.escuro .preview { background: rgba(28,28,32,.96); border-color: #3d3d45; }
+    .preview canvas { width: auto; height: 25vh; max-width: 40vw; border-radius: 14px; margin: 0; flex: 0 0 auto; }
+    .preview-acoes { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .preview-acoes button { margin: 0; padding: 13px 10px; font-size: 14px; }
+    .preview .nota { display: none; }
+    .card { padding: 16px 14px 18px; border-radius: 18px; }
+    .picker { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); }
+    .picker.compacto { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+    .pick { padding: 11px 12px; font-size: 14px; }
+    .escreva { padding: 2px 12px 14px; }
+  }
+  @media (max-width: 520px) { .tres { grid-template-columns: 1fr; } .dois { grid-template-columns: 1fr 1fr; gap: 10px; } }
+  canvas { width: 100%; max-width: 440px; border-radius: 24px; display: block; margin: 0 auto; box-shadow: 0 26px 60px rgba(122,46,82,.28); background: #fff; }
+  button { width: 100%; margin-top: 14px; padding: 16px; border: 0; border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .baixar { background: linear-gradient(90deg,#c24d84,#9b4dca); color: #fff; }
+  .secundario { background: #fff; color: #7a2e52; border: 1px solid #ecc9d8; padding: 13px; font-size: 15px; }
+  button:active { transform: scale(.99); }
+  .nota { font-size: 13px; color: #a97b90; margin-top: 12px; text-align: center; }
+  .foto-linha { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+  .foto-linha button { width: auto; margin: 0; padding: 10px 16px; font-size: 14px; }
+  .topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  #modoEscuro { position: relative; z-index: 10; cursor: pointer; width: auto; margin: 6px 0 0; padding: 11px 18px; border-radius: 999px; border: 1.5px solid #ecc9d8; background: #fff; color: #7a2e52; font-size: 15px; flex: 0 0 auto; }
+  body.escuro { background: #0f0f11; color: #ffffff; }
+  body.escuro h1 { color: #ffffff; }
+  body.escuro h1 span { color: #ff7fb3; }
+  body.escuro .sub, body.escuro .dica, body.escuro .nota, body.escuro .tema-nome { color: #d9d9e0; }
+  body.escuro .card { background: #1c1c20; border: 1.5px solid #3d3d45; box-shadow: 0 18px 44px rgba(0,0,0,.6); }
+  body.escuro .card h2, body.escuro details summary { color: #ffffff; }
+  body.escuro label, body.escuro .grupo-label { color: #ff9ec4; }
+  body.escuro input, body.escuro select, body.escuro textarea { background: #101013; border: 1.5px solid #55555f; color: #ffffff; }
+  body.escuro input:focus, body.escuro textarea:focus { outline: 2px solid #ff7fb3; border-color: #ff7fb3; }
+  body.escuro input::placeholder, body.escuro textarea::placeholder { color: #a8a8b3; opacity: 1; }
+  body.escuro .chip, body.escuro .pick { background: #26262c; border: 1.5px solid #4a4a54; color: #ffffff; }
+  body.escuro .pick small { color: #c9c9d4; }
+  body.escuro .pick.ativo, body.escuro .chip.ativo { background: linear-gradient(135deg,#c73a74,#f06ba8); color: #ffffff; border-color: #ff9ec4; }
+  body.escuro .escreva { background: #24151d; border: 2px dashed #f06ba8; }
+  body.escuro .secundario { background: #26262c; color: #ffffff; border: 1.5px solid #4a4a54; }
+  body.escuro #modoEscuro { background: #26262c; color: #ffffff; border: 1.5px solid #4a4a54; }
+  body.escuro canvas { box-shadow: 0 26px 60px rgba(0,0,0,.75); }
+  select.oculto { display: none; }
+  .grupo-label { font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: #b06a8a; font-weight: 700; margin: 14px 0 8px; }
+  .picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 9px; }
+  .picker.compacto { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  .pick { width: auto; margin: 0; text-align: left; padding: 12px 14px; border-radius: 16px; border: 1.5px solid #ecc9d8; background: #fff; color: #6d2547; font-size: 15px; font-weight: 600; cursor: pointer; transition: all .15s; }
+  .pick small { display: block; font-weight: 400; font-size: 12px; color: #a97b90; margin-top: 3px; line-height: 1.35; }
+  .pick:hover { border-color: #e58bb4; transform: translateY(-1px); }
+  .pick.ativo { background: linear-gradient(135deg,#c24d84,#9b4dca); color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(194,77,132,.35); }
+  .pick.ativo small { color: rgba(255,255,255,.85); }
+  .escreva { background: linear-gradient(135deg,#fff5f9,#fdf0fa); border: 1.5px dashed #e58bb4; border-radius: 18px; padding: 4px 16px 16px; margin-top: 18px; }
+  .escreva input { font-size: 18px; padding: 14px 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo">
+    <h1>Cliente na <span>Cadeira</span></h1>
+    <button type="button" id="modoEscuro" onclick="alternarModoEscuro()">🌙 Modo escuro</button>
+    <script>
+    function alternarModoEscuro() {
+      var escuro = !document.body.classList.contains('escuro');
+      document.body.classList.toggle('escuro', escuro);
+      document.documentElement.classList.toggle('escuro', escuro);
+      document.getElementById('modoEscuro').textContent = escuro ? '☀️ Modo claro' : '🌙 Modo escuro';
+      try { localStorage.setItem('clienteNaCadeiraModo', escuro ? 'escuro' : 'claro'); } catch (e) {}
+    }
+    try {
+      if (localStorage.getItem('clienteNaCadeiraModo') === 'escuro') {
+        document.body.classList.add('escuro');
+        document.documentElement.classList.add('escuro');
+        document.getElementById('modoEscuro').textContent = '☀️ Modo claro';
+      }
+    } catch (e) {}
+    </script>
+  </div>
+  <p class="sub">Gerador de artes para profissionais da beleza — tudo editável: escreva o que quiser, do seu jeito, e baixe a arte pronta em 1 minuto.</p>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>1 · O que você quer postar?</h2>
+        <label for="modelo">Modelo de arte (ponto de partida — depois edite tudo)</label>
+        <select id="modelo" class="oculto">
+          <optgroup label="Agenda e vendas">
+            <option value="agenda">Agenda aberta</option>
+            <option value="ultimos">Últimos horários</option>
+            <option value="vagas">Vagas limitadas</option>
+            <option value="promo">Promoção / combo</option>
+            <option value="precos">Tabela de preços</option>
+            <option value="novo">Novo serviço</option>
+            <option value="sorteio">Sorteio</option>
+          </optgroup>
+          <optgroup label="Conteúdo e confiança">
+            <option value="resultado">Resultado da semana</option>
+            <option value="antesdepois">Antes e depois</option>
+            <option value="depoimento">Depoimento de cliente</option>
+            <option value="dica">Dica de cuidado</option>
+            <option value="manutencao">Hora da manutenção</option>
+            <option value="agradecimento">Agradecimento</option>
+            <option value="funcionamento">Horário de funcionamento</option>
+          </optgroup>
+        </select>
+        <div id="pickModelo"></div>
+        <div class="dois">
+          <div>
+            <label for="formato">Formato</label>
+            <select id="formato" class="oculto">
+              <option value="stories">Stories (1080 × 1920)</option>
+              <option value="retrato">Feed retrato (1080 × 1350)</option>
+              <option value="quadrado">Feed quadrado (1080 × 1080)</option>
+            </select>
+        <div id="pickFormato"></div>
+          </div>
+          <div>
+            <label for="layout">Estilo da arte</label>
+            <select id="layout" class="oculto">
+              <option value="arco">Arco elegante</option>
+              <option value="classico">Clássico romântico</option>
+              <option value="minimal">Minimalista clean</option>
+              <option value="glam">Glam com brilho</option>
+              <option value="aquarela">Aquarela suave</option>
+              <option value="editorial">Editorial moderno</option>
+              <option value="fotodestaque">Foto em destaque</option>
+            </select>
+        <div id="pickLayout"></div>
+          </div>
+        </div>
+        <label>Sua área (preenche serviço e frase)</label>
+        <div class="chips" id="profissoes"></div>
+        <div class="escreva">
+          <label>✎ Escreva o seu texto — muda na hora na arte</label>
+          <div class="dois">
+            <div><label for="titulo1">Título — primeira linha</label><input id="titulo1" value="Agenda" maxlength="24" placeholder="Escreva aqui"></div>
+            <div><label for="titulo2">Título — segunda linha</label><input id="titulo2" value="aberta" maxlength="24" placeholder="Escreva aqui"></div>
+          </div>
+          <label for="frase">Frase da arte</label>
+          <input id="frase" value="Horários disponíveis essa semana, garanta o seu" maxlength="90" placeholder="Escreva a frase que você quiser">
+          <p class="dica">Seu texto é seu: trocar de modelo <b>não apaga</b> o que você escreveu.</p>
+          <button type="button" class="secundario" id="usarTextosModelo">Usar os textos prontos deste modelo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2 · Escreva o que você quiser</h2>
+        <p class="dica">Todos os textos da arte são livres. Apague, mude, invente — a arte acompanha.</p>
+        <div class="dois">
+          <div><label for="negocio">Seu nome / espaço</label><input id="negocio" value="Studio da Ana" maxlength="40"></div>
+          <div><label for="servico">Serviço / subtítulo</label><input id="servico" value="Unhas em gel" maxlength="46"></div>
+        </div>
+        <label for="detalhe">Caixa de detalhes — horários, preços, o que quiser (uma linha por item)</label>
+        <textarea id="detalhe">Quinta — 14h e 16h
+Sexta — 9h e 15h
+Sábado — 10h</textarea>
+        <div class="dois">
+          <div><label for="preco">Preço em destaque (opcional)</label><input id="preco" placeholder="Ex.: R$ 75,00" maxlength="16" inputmode="decimal"></div>
+          <div><label for="cidade">Cidade / bairro (opcional)</label><input id="cidade" placeholder="Ex.: Artur Nogueira/SP" maxlength="34"></div>
+        </div>
+        <div class="dois">
+          <div>
+            <label for="cta">Chamada final (escreva a sua)</label>
+            <input id="cta" value="Agende pelo WhatsApp" maxlength="40" list="ctaSugestoes">
+            <datalist id="ctaSugestoes">
+              <option value="Agende pelo WhatsApp"></option>
+              <option value="Garanta seu horário"></option>
+              <option value="Chama no direct"></option>
+              <option value="Link na bio para agendar"></option>
+              <option value="Comenta EU QUERO"></option>
+            </datalist>
+          </div>
+          <div><label for="whats">WhatsApp / Instagram</label><input id="whats" value="(19) 99999-9999" maxlength="30" inputmode="tel"></div>
+        </div>
+        <label for="assinatura">Assinatura no rodapé (opcional)</label>
+        <input id="assinatura" placeholder="Ex.: com carinho, Ana" maxlength="40">
+      </div>
+
+      <div class="card">
+        <h2>3 · Sua foto (opcional)</h2>
+        <label for="foto">Foto do seu trabalho</label>
+        <input type="file" id="foto" accept="image/*">
+        <div class="foto-linha">
+          <button type="button" class="secundario" id="removerFoto">Remover foto</button>
+          <span class="nota" style="margin:0">Sua foto não é enviada para nenhum servidor.</span>
+        </div>
+        <div class="dois">
+          <div>
+            <label for="fotoForma">Formato da foto</label>
+            <select id="fotoForma" class="oculto">
+              <option value="arco">Arco</option>
+              <option value="circulo">Círculo</option>
+              <option value="quadrado">Quadrado arredondado</option>
+            </select>
+        <div id="pickFotoForma"></div>
+          </div>
+          <div><label for="zoom">Zoom da foto</label><input type="range" id="zoom" min="100" max="220" value="100"></div>
+        </div>
+        <label for="fotoTam">Tamanho da foto</label>
+        <input type="range" id="fotoTam" min="75" max="125" value="100">
+      </div>
+
+      <div class="card">
+        <h2>4 · Beleza da arte</h2>
+        <label>Tema de cor</label>
+        <div class="temas" id="temas"></div>
+        <div class="tema-nome" id="temaNome"></div>
+        <div class="dois">
+          <div>
+            <label for="fonte">Fonte do título</label>
+            <select id="fonte" class="oculto">
+              <option value="playfair">Elegante (Playfair)</option>
+              <option value="script">Romântica (letra cursiva)</option>
+              <option value="montserrat">Moderna (Montserrat)</option>
+              <option value="poppins">Suave (Poppins)</option>
+            </select>
+        <div id="pickFonte"></div>
+          </div>
+          <div>
+            <label for="decor">Enfeites</label>
+            <select id="decor" class="oculto">
+              <option value="flores">Flores delicadas</option>
+              <option value="coracoes">Corações</option>
+              <option value="brilhos">Brilhos</option>
+              <option value="bolinhas">Bolinhas</option>
+              <option value="nenhum">Sem enfeites</option>
+            </select>
+        <div id="pickDecor"></div>
+          </div>
+        </div>
+        <button type="button" class="secundario" id="surpreenda">Surpreenda-me com uma combinação nova</button>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary>5 · Personalização avançada</summary>
+          <div class="tres">
+            <div><label for="corFundo">Cor do fundo</label><input type="color" id="corFundo" value="#fdeef4"></div>
+            <div><label for="corDestaque">Cor de destaque</label><input type="color" id="corDestaque" value="#c24d84"></div>
+            <div><label for="corTexto">Cor do texto</label><input type="color" id="corTexto" value="#6d2547"></div>
+          </div>
+          <p class="dica">Mexeu nas cores? A arte passa a usar as suas. Para voltar, é só clicar num tema acima.</p>
+          <div class="dois">
+            <div>
+              <label for="alinhamento">Alinhamento do texto</label>
+              <select id="alinhamento" class="oculto">
+                <option value="centro">Centralizado</option>
+                <option value="esquerda">À esquerda</option>
+              </select>
+        <div id="pickAlinhamento"></div>
+            </div>
+            <div>
+              <label for="moldura">Moldura</label>
+              <select id="moldura" class="oculto">
+                <option value="auto">Do estilo escolhido</option>
+                <option value="nenhuma">Sem moldura</option>
+                <option value="fina">Fina</option>
+                <option value="dupla">Dupla</option>
+              </select>
+        <div id="pickMoldura"></div>
+            </div>
+          </div>
+          <label for="tituloTam">Tamanho do título</label>
+          <input type="range" id="tituloTam" min="70" max="125" value="92">
+          <label for="textoTam">Tamanho do serviço e da frase</label>
+          <input type="range" id="textoTam" min="75" max="130" value="100">
+          <label for="detalheTam">Tamanho da caixa de detalhes</label>
+          <input type="range" id="detalheTam" min="75" max="130" value="100">
+          <label for="espacamento">Espaçamento entre as linhas</label>
+          <input type="range" id="espacamento" min="85" max="165" value="118">
+          <label for="decorQtd">Quantidade de enfeites</label>
+          <input type="range" id="decorQtd" min="0" max="44" value="22">
+          <label for="legendaLivre">Legenda do post (editável)</label>
+          <textarea id="legendaLivre"></textarea>
+        </details>
+      </div>
+    </div>
+
+    <div class="preview">
+      <canvas id="arte" width="1080" height="1920"></canvas>
+      <div class="preview-acoes">
+        <button class="baixar" id="baixar">Baixar arte em PNG</button>
+        <button class="secundario" id="copiarLegenda">Copiar legenda pronta para esse post</button>
+        <p class="nota">A arte é gerada no seu aparelho, em alta resolução.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const MODELOS = {
+  agenda:        { t: ['Agenda', 'aberta'],        frase: 'Horários disponíveis essa semana, garanta o seu', legenda: 'Agenda aberta por aqui! Horários disponíveis essa semana — chama no WhatsApp pelo link da bio e garante o seu.' },
+  ultimos:       { t: ['Últimos', 'horários'],     frase: 'Corre que está acabando', legenda: 'Últimos horários da semana! Se você estava esperando um sinal, é esse. Chama no WhatsApp.' },
+  vagas:         { t: ['Vagas', 'limitadas'],      frase: 'Poucos horários, atendimento com calma e capricho', legenda: 'Trabalho com poucos horários por dia para atender cada cliente com calma. Garante o seu pelo link da bio.' },
+  promo:         { t: ['Combo', 'do mês'],         frase: 'Condição especial por tempo limitado', legenda: 'Combo do mês no ar! Condição especial por tempo limitado — me chama no WhatsApp para saber os detalhes.' },
+  precos:        { t: ['Tabela de', 'preços'],      frase: 'Transparência do começo ao fim', legenda: 'Tabela atualizada! Qualquer dúvida, me chama no WhatsApp que eu explico sem compromisso.' },
+  novo:          { t: ['Novo', 'serviço'],         frase: 'Novidade chegando para você', legenda: 'Tem novidade por aqui! Novo serviço disponível — chama no WhatsApp e seja uma das primeiras a experimentar.' },
+  sorteio:       { t: ['Sorteio', 'especial'],     frase: 'Participe e concorra', legenda: 'Sorteio no ar! Segue o perfil, curte esse post e marca uma amiga nos comentários para participar. Boa sorte!' },
+  resultado:     { t: ['Resultado', 'da semana'],  frase: 'Feito com calma, capricho e carinho', legenda: 'Resultado da semana com aquele acabamento que eu amo. Agenda aberta — link na bio.' },
+  antesdepois:   { t: ['Antes e', 'depois'],       frase: 'A diferença está nos detalhes', legenda: 'Antes e depois sem filtro, do jeitinho que saiu da cadeira. Quer esse resultado? Link na bio.' },
+  depoimento:    { t: ['Cliente', 'feliz'],        frase: 'Quem senta na cadeira, volta', legenda: 'Cliente que volta é o melhor elogio. Obrigada pela confiança! Agenda da semana aberta.' },
+  dica:          { t: ['Dica de', 'cuidado'],      frase: 'Para seu resultado durar muito mais', legenda: 'Dica rápida para seu resultado durar mais. Salva esse post para não esquecer!' },
+  manutencao:    { t: ['Hora da', 'manutenção'],    frase: 'Seu resultado merece continuar lindo', legenda: 'Já deu o tempo da manutenção? Me chama no WhatsApp e reserva seu horário.' },
+  agradecimento: { t: ['Muito', 'obrigada'],       frase: 'Por confiar no meu trabalho', legenda: 'Obrigada a cada cliente que sentou na minha cadeira. Vocês fazem esse sonho acontecer!' },
+  funcionamento: { t: ['Horário de', 'funcionamento'], frase: 'Atendimento com horário marcado', legenda: 'Meus horários de atendimento. Trabalho com hora marcada para te atender sem pressa — chama no WhatsApp.' }
+};
+const PROFISSOES = [
+  { nome: 'Unhas', servico: 'Unhas em gel', frase: 'Unhas lindas e resistentes por semanas' },
+  { nome: 'Cílios', servico: 'Extensão de cílios', frase: 'Acorde pronta, sem rímel' },
+  { nome: 'Sobrancelhas', servico: 'Design de sobrancelhas', frase: 'O formato certo para o seu rosto' },
+  { nome: 'Cabelo', servico: 'Escova e tratamento', frase: 'Cabelo saudável, brilhante e leve' },
+  { nome: 'Estética', servico: 'Limpeza de pele', frase: 'Sua pele cuidada com carinho' },
+  { nome: 'Maquiagem', servico: 'Maquiagem profissional', frase: 'Para você brilhar no seu dia especial' },
+  { nome: 'Depilação', servico: 'Depilação completa', frase: 'Pele lisinha com todo o cuidado' }
+];
+const TEMAS = [
+  { nome: 'Rosa blush',      f1: '#fdeef4', f2: '#f8d7e5', destaque: '#c24d84', texto: '#6d2547', suave: '#a05a7c', cartao: 'rgba(255,255,255,.72)' },
+  { nome: 'Lilás sonho',     f1: '#f1e9fd', f2: '#ddc9f7', destaque: '#8b4fc4', texto: '#43256b', suave: '#7a5ca6', cartao: 'rgba(255,255,255,.72)' },
+  { nome: 'Nude rosé',       f1: '#faf0e8', f2: '#eed9c8', destaque: '#b0764f', texto: '#5b3a26', suave: '#97755c', cartao: 'rgba(255,255,255,.72)' },
+  { nome: 'Champagne',       f1: '#fdf6e3', f2: '#f3e2b8', destaque: '#b98a2f', texto: '#5e4712', suave: '#9a7c3f', cartao: 'rgba(255,255,255,.75)' },
+  { nome: 'Pêssego',         f1: '#fff0e6', f2: '#ffd9c2', destaque: '#e0703f', texto: '#6e3418', suave: '#a86a4c', cartao: 'rgba(255,255,255,.72)' },
+  { nome: 'Lavanda',         f1: '#eceafd', f2: '#c9c2f2', destaque: '#5f54b8', texto: '#2f2a63', suave: '#6d66a8', cartao: 'rgba(255,255,255,.72)' },
+  { nome: 'Verde sage',      f1: '#eef5ee', f2: '#cfdfcf', destaque: '#5c8263', texto: '#2e4a35', suave: '#6b8a72', cartao: 'rgba(255,255,255,.72)' },
+  { nome: 'Vinho glam',      f1: '#571d33', f2: '#2b0e1b', destaque: '#f0a8c0', texto: '#ffffff', suave: '#e3b7c8', cartao: 'rgba(255,255,255,.12)' },
+  { nome: 'Preto e dourado', f1: '#232022', f2: '#000000', destaque: '#d4af6a', texto: '#ffffff', suave: '#cfc4ae', cartao: 'rgba(255,255,255,.10)' },
+  { nome: 'Lilás NEWNEO',    f1: '#2a1745', f2: '#120a20', destaque: '#c99aff', texto: '#ffffff', suave: '#d9c8f5', cartao: 'rgba(255,255,255,.10)' }
+];
+const FONTES = {
+  playfair:   { titulo: "'Playfair Display', Georgia, serif", estilo: 'italic', peso: '700' },
+  script:     { titulo: "'Great Vibes', cursive", estilo: 'normal', peso: '400' },
+  montserrat: { titulo: "'Montserrat', sans-serif", estilo: 'normal', peso: '700' },
+  poppins:    { titulo: "'Poppins', sans-serif", estilo: 'normal', peso: '600' }
+};
+const DECOR = { flores: '✿', coracoes: '♡', brilhos: '✦', bolinhas: '•' };
+const FORMATOS = { stories: 1920, retrato: 1350, quadrado: 1080 };
+
+let tema = TEMAS[0];
+let fotoImg = null;
+const $ = id => document.getElementById(id);
+const canvas = $('arte'), ctx = canvas.getContext('2d');
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); return this; };
+}
+$('legendaLivre').value = MODELOS.agenda.legenda;
+try { desenhar(); } catch (e) { /* a previa tenta de novo no fim do script */ }
+
+// ---- modo escuro do app (a arte continua com o tema escolhido) ----
+function aplicarModo(escuro) {
+  document.body.classList.toggle('escuro', escuro);
+  $('modoEscuro').textContent = escuro ? '☀️ Modo claro' : '🌙 Modo escuro';
+  try { localStorage.setItem('clienteNaCadeiraModo', escuro ? 'escuro' : 'claro'); } catch (e) {}
+}
+
+// ---- mascara de preco: 67 vira R$ 67,00 | 1299,9 vira R$ 1.299,90 ----
+function formatarPreco(valor, finalizar) {
+  const limpo = valor.replace(/[^\d,]/g, '');
+  if (!limpo.replace(',', '')) return '';
+  const partes = limpo.split(',');
+  let inteiro = (partes[0] || '0').replace(/^0+(?=\d)/, '');
+  inteiro = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  let decimal = partes.length > 1 ? partes[1].slice(0, 2) : null;
+  if (finalizar) decimal = (decimal || '').padEnd(2, '0');
+  return 'R$ ' + inteiro + (decimal !== null ? ',' + decimal : '');
+}
+$('preco').addEventListener('input', e => { e.target.value = formatarPreco(e.target.value, false); desenhar(); });
+$('preco').addEventListener('blur', e => { e.target.value = formatarPreco(e.target.value, true); desenhar(); });
+
+// ---- mascara de telefone: 19999999999 vira (19) 99999-9999; @instagram fica livre ----
+function formatarTelefone(valor) {
+  let d = valor.replace(/\D/g, '');
+  if (d.length > 11 && d.startsWith('55')) d = d.slice(2);
+  d = d.slice(0, 11);
+  if (d.length <= 2) return d ? '(' + d : '';
+  const ddd = d.slice(0, 2), resto = d.slice(2);
+  if (resto.length <= 4) return '(' + ddd + ') ' + resto;
+  const corte = resto.length > 8 ? 5 : 4;
+  return '(' + ddd + ') ' + resto.slice(0, corte) + '-' + resto.slice(corte);
+}
+$('whats').addEventListener('input', e => {
+  if (!e.target.value.trim().startsWith('@')) e.target.value = formatarTelefone(e.target.value);
+  desenhar();
+});
+
+// ---- seletores bonitos (substituem as caixas nativas do navegador) ----
+const DESCRICOES = {
+  arco: 'Arco grande e delicado', classico: 'Moldura dupla com flores',
+  minimal: 'Limpo, só linhas finas', glam: 'Brilho e moldura dourada',
+  aquarela: 'Manchas suaves de cor', editorial: 'Moderno, texto à esquerda',
+  fotodestaque: 'Sua foto no topo inteiro',
+  stories: '1080 × 1920', retrato: '1080 × 1350', quadrado: '1080 × 1080'
+};
+function sincronizarPickers() {
+  document.querySelectorAll('.pick').forEach(b => {
+    b.classList.toggle('ativo', $(b.dataset.select).value === b.dataset.valor);
+  });
+}
+function criarPicker(selectId, containerId, compacto) {
+  const sel = $(selectId), cont = $(containerId);
+  const grupos = sel.querySelectorAll('optgroup');
+  const montar = (opcoes, destino) => {
+    const grade = document.createElement('div');
+    grade.className = 'picker' + (compacto ? ' compacto' : '');
+    opcoes.forEach(op => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pick';
+      b.dataset.select = selectId; b.dataset.valor = op.value;
+      b.innerHTML = op.textContent + (DESCRICOES[op.value] ? '<small>' + DESCRICOES[op.value] + '</small>' : '');
+      b.onclick = () => {
+        sel.value = op.value;
+        sel.dispatchEvent(new Event('change'));
+        sincronizarPickers(); desenhar();
+      };
+      grade.appendChild(b);
+    });
+    destino.appendChild(grade);
+  };
+  if (grupos.length) {
+    grupos.forEach(g => {
+      const rotulo = document.createElement('div');
+      rotulo.className = 'grupo-label'; rotulo.textContent = g.label;
+      cont.appendChild(rotulo);
+      montar([...g.querySelectorAll('option')], cont);
+    });
+  } else {
+    montar([...sel.querySelectorAll('option')], cont);
+  }
+}
+[['modelo', 'pickModelo', true], ['formato', 'pickFormato', true], ['layout', 'pickLayout', false],
+ ['fotoForma', 'pickFotoForma', true], ['fonte', 'pickFonte', true], ['decor', 'pickDecor', true],
+ ['alinhamento', 'pickAlinhamento', true], ['moldura', 'pickMoldura', true]]
+ .forEach(([s, c, compacto]) => { try { criarPicker(s, c, compacto); } catch (e) {} });
+try { sincronizarPickers(); } catch (e) {}
+
+// ---- texto da usuária é sagrado: modelo não apaga o que ela escreveu ----
+let editouTitulo = false, editouFrase = false, editouLegenda = false;
+['titulo1', 'titulo2'].forEach(id => $(id).addEventListener('input', () => editouTitulo = true));
+$('frase').addEventListener('input', () => editouFrase = true);
+$('legendaLivre').addEventListener('input', () => editouLegenda = true);
+function aplicarTextosModelo(forcar) {
+  const m = MODELOS[$('modelo').value];
+  if (forcar || !editouTitulo) { $('titulo1').value = m.t[0]; $('titulo2').value = m.t[1]; }
+  if (forcar || !editouFrase) $('frase').value = m.frase;
+  if (forcar || !editouLegenda) $('legendaLivre').value = m.legenda;
+  if (forcar) { editouTitulo = editouFrase = editouLegenda = false; }
+}
+$('usarTextosModelo').onclick = () => { aplicarTextosModelo(true); desenhar(); };
+
+PROFISSOES.forEach(p => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = p.nome;
+  b.onclick = () => {
+    document.querySelectorAll('#profissoes .chip').forEach(e => e.classList.remove('ativo'));
+    b.classList.add('ativo');
+    $('servico').value = p.servico; $('frase').value = p.frase; editouFrase = true; desenhar();
+  };
+  $('profissoes').appendChild(b);
+});
+
+TEMAS.forEach((t, i) => {
+  const b = document.createElement('div');
+  b.className = 'tema' + (i === 0 ? ' ativo' : ''); b.title = t.nome;
+  b.style.background = 'linear-gradient(135deg,' + t.f1 + ',' + t.destaque + ')';
+  b.onclick = () => {
+    tema = t;
+    document.querySelectorAll('.tema').forEach(e => e.classList.remove('ativo'));
+    b.classList.add('ativo'); $('temaNome').textContent = t.nome; desenhar();
+  };
+  $('temas').appendChild(b);
+});
+$('temaNome').textContent = TEMAS[0].nome;
+
+function sombrear(hex, qtd) {
+  const n = parseInt(hex.slice(1), 16);
+  const ajusta = v => Math.max(0, Math.min(255, v + qtd));
+  const r = ajusta(n >> 16), g = ajusta((n >> 8) & 255), b = ajusta(n & 255);
+  return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+}
+['corFundo', 'corDestaque', 'corTexto'].forEach(id => $(id).addEventListener('input', () => {
+  tema = {
+    nome: 'Suas cores', f1: $('corFundo').value, f2: sombrear($('corFundo').value, -22),
+    destaque: $('corDestaque').value, texto: $('corTexto').value, suave: $('corDestaque').value,
+    cartao: 'rgba(255,255,255,.65)'
+  };
+  document.querySelectorAll('.tema').forEach(e => e.classList.remove('ativo'));
+  $('temaNome').textContent = 'Suas cores personalizadas';
+  desenhar();
+}));
+
+function pseudo(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+function alinhado() { return $('alinhamento').value === 'esquerda'; }
+function texto(txt, y, fonte, cor, forcarCentro) {
+  const esquerda = alinhado() && !forcarCentro;
+  ctx.font = fonte; ctx.fillStyle = cor; ctx.textBaseline = 'middle';
+  ctx.textAlign = esquerda ? 'left' : 'center';
+  ctx.fillText(txt, esquerda ? 130 : canvas.width / 2, y);
+}
+function quebrar(txt, maxLargura, fonte) {
+  ctx.font = fonte;
+  const palavras = txt.split(' '); const linhas = []; let atual = '';
+  palavras.forEach(p => {
+    const teste = atual ? atual + ' ' + p : p;
+    if (ctx.measureText(teste).width > maxLargura && atual) { linhas.push(atual); atual = p; } else atual = teste;
+  });
+  if (atual) linhas.push(atual);
+  return linhas.slice(0, 2);
+}
+
+function caminhoFoto(cx, topo, largura, altura, forma) {
+  ctx.beginPath();
+  if (forma === 'circulo') {
+    ctx.arc(cx, topo + altura / 2, Math.min(largura, altura) / 2, 0, Math.PI * 2);
+  } else if (forma === 'quadrado') {
+    ctx.roundRect(cx - largura / 2, topo, largura, altura, 44);
+  } else {
+    ctx.moveTo(cx - largura / 2, topo + altura);
+    ctx.lineTo(cx - largura / 2, topo + largura / 2);
+    ctx.arc(cx, topo + largura / 2, largura / 2, Math.PI, 0);
+    ctx.lineTo(cx + largura / 2, topo + altura);
+    ctx.closePath();
+  }
+}
+function desenharFoto(cx, topo, largura, altura, forma) {
+  const zoom = Number($('zoom').value) / 100;
+  ctx.save();
+  caminhoFoto(cx, topo, largura, altura, forma); ctx.clip();
+  const escala = Math.max(largura / fotoImg.width, altura / fotoImg.height) * zoom;
+  const w = fotoImg.width * escala, h = fotoImg.height * escala;
+  ctx.drawImage(fotoImg, cx - w / 2, topo + (altura - h) / 2, w, h);
+  ctx.restore();
+  ctx.strokeStyle = tema.destaque; ctx.lineWidth = 6;
+  caminhoFoto(cx, topo, largura, altura, forma); ctx.stroke();
+  ctx.globalAlpha = .45; ctx.lineWidth = 2;
+  caminhoFoto(cx, topo - 14, largura + 28, altura + 28, forma); ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+function fundoEstilo(layout, W, H, cx) {
+  if (layout === 'arco') {
+    ctx.strokeStyle = tema.destaque; ctx.lineWidth = 4;
+    ctx.globalAlpha = .5;
+    ctx.beginPath(); ctx.arc(cx, -H * .30, W * .80, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = .28;
+    ctx.beginPath(); ctx.arc(cx, H * 1.26, W * .74, 0, Math.PI * 2); ctx.stroke();
+    // arco grande atrás do conteúdo
+    ctx.globalAlpha = .35; ctx.lineWidth = 3;
+    const aw = 800, atop = H * .13, abase = H * .90;
+    ctx.beginPath();
+    ctx.moveTo(cx - aw / 2, abase); ctx.lineTo(cx - aw / 2, atop + aw / 2);
+    ctx.arc(cx, atop + aw / 2, aw / 2, Math.PI, 0);
+    ctx.lineTo(cx + aw / 2, abase); ctx.stroke();
+    ctx.globalAlpha = 1;
+  } else if (layout === 'classico') {
+    ctx.strokeStyle = tema.destaque;
+    ctx.globalAlpha = .75; ctx.lineWidth = 3; ctx.strokeRect(40, 40, W - 80, H - 80);
+    ctx.globalAlpha = .4; ctx.lineWidth = 1.5; ctx.strokeRect(58, 58, W - 116, H - 116);
+    ctx.globalAlpha = .8; ctx.fillStyle = tema.destaque; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '64px Georgia, serif';
+    [[86, 86], [W - 86, 86], [86, H - 86], [W - 86, H - 86]].forEach(([x, y]) => ctx.fillText('✿', x, y));
+    ctx.globalAlpha = 1;
+  } else if (layout === 'minimal') {
+    ctx.fillStyle = tema.destaque;
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) {
+      ctx.globalAlpha = .35;
+      ctx.beginPath(); ctx.arc(W - 240 + i * 44, 110 + j * 44, 6, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillRect(130, H * .115, 90, 5);
+  } else if (layout === 'glam') {
+    const brilho = ctx.createRadialGradient(cx, H * .18, 60, cx, H * .18, W * .85);
+    brilho.addColorStop(0, tema.destaque); brilho.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = .30; ctx.fillStyle = brilho; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    ctx.strokeStyle = tema.destaque;
+    ctx.globalAlpha = .9; ctx.lineWidth = 3; ctx.strokeRect(36, 36, W - 72, H - 72);
+    ctx.globalAlpha = .45; ctx.lineWidth = 1.5; ctx.strokeRect(54, 54, W - 108, H - 108);
+    ctx.globalAlpha = 1; ctx.fillStyle = tema.destaque; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < 40; i++) {
+      ctx.globalAlpha = .25 + pseudo(i + 300) * .65;
+      ctx.font = (20 + pseudo(i + 360) * 44) + 'px Georgia, serif';
+      ctx.fillText('✦', 60 + pseudo(i + 420) * (W - 120), 60 + pseudo(i + 480) * (H - 120));
+    }
+    ctx.globalAlpha = 1;
+  } else if (layout === 'aquarela') {
+    const manchas = [[.12, .10, 300], [.88, .16, 360], [.08, .55, 260], [.94, .62, 300], [.5, .97, 420], [.85, .92, 240]];
+    manchas.forEach(([fx, fy, r], i) => {
+      ctx.globalAlpha = .16;
+      ctx.fillStyle = i % 2 ? tema.suave : tema.destaque;
+      ctx.beginPath(); ctx.arc(W * fx, H * fy, r, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = .10;
+      ctx.beginPath(); ctx.arc(W * fx + 70, H * fy + 50, r * .65, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  } else if (layout === 'editorial') {
+    ctx.fillStyle = tema.destaque; ctx.fillRect(0, 0, 20, H);
+    ctx.globalAlpha = .12; ctx.fillStyle = tema.destaque;
+    ctx.font = '700 ' + Math.round(H * .52) + 'px "Playfair Display", Georgia, serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const inicial = (($('negocio').value || 'A').trim()[0] || 'A').toUpperCase();
+    ctx.fillText(inicial, W * .82, H * .34);
+    ctx.globalAlpha = .5; ctx.strokeStyle = tema.destaque; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(W * .86, H * .80, 190, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+}
+
+function desenhar() {
+  const H = FORMATOS[$('formato').value];
+  canvas.width = 1080; canvas.height = H;
+  const W = 1080, cx = W / 2, layout = $('layout').value;
+  const esp = Number($('espacamento').value) / 118; // 1 = espaçamento padrão novo
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, tema.f1); grad.addColorStop(1, tema.f2);
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  fundoEstilo(layout, W, H, cx);
+
+  // moldura manual (sobrepõe a do estilo)
+  const moldura = $('moldura').value;
+  if (moldura === 'fina' || moldura === 'dupla') {
+    ctx.strokeStyle = tema.destaque; ctx.globalAlpha = .8; ctx.lineWidth = 3;
+    ctx.strokeRect(38, 38, W - 76, H - 76);
+    if (moldura === 'dupla') { ctx.globalAlpha = .4; ctx.lineWidth = 1.5; ctx.strokeRect(56, 56, W - 112, H - 112); }
+    ctx.globalAlpha = 1;
+  }
+
+  // enfeites
+  const simbolo = DECOR[$('decor').value];
+  const qtd = layout === 'glam' ? 0 : Number($('decorQtd').value);
+  if (simbolo && qtd > 0) {
+    ctx.fillStyle = tema.destaque; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < qtd; i++) {
+      const x = 50 + pseudo(i) * (W - 100), y = 50 + pseudo(i + 60) * (H - 100);
+      if (x > 160 && x < W - 160 && y > H * .20 && y < H * .84) continue;
+      ctx.globalAlpha = .25 + pseudo(i + 120) * .5;
+      ctx.font = (26 + pseudo(i + 180) * 40) + 'px Georgia, serif';
+      ctx.fillText(simbolo, x, y);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  const fotoGrande = layout === 'fotodestaque';
+  let yCursor;
+  if (fotoGrande && fotoImg) {
+    const fotoH = H * .44;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, fotoH); ctx.clip();
+    const zoom = Number($('zoom').value) / 100;
+    const escala = Math.max(W / fotoImg.width, fotoH / fotoImg.height) * zoom;
+    const w = fotoImg.width * escala, h = fotoImg.height * escala;
+    ctx.drawImage(fotoImg, cx - w / 2, (fotoH - h) / 2, w, h);
+    const fade = ctx.createLinearGradient(0, fotoH * .55, 0, fotoH);
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, tema.f2);
+    ctx.fillStyle = fade; ctx.fillRect(0, 0, W, fotoH);
+    ctx.restore();
+    texto(($('negocio').value || 'Seu espaço').toUpperCase(), fotoH + 64, '600 42px Montserrat, sans-serif', tema.suave);
+    yCursor = fotoH + 150;
+  } else {
+    texto(($('negocio').value || 'Seu espaço').toUpperCase(), H * .068, '600 42px Montserrat, sans-serif', tema.suave);
+    ctx.fillStyle = tema.destaque;
+    if (alinhado()) ctx.fillRect(130, H * .068 + 46, 120, 4); else ctx.fillRect(cx - 60, H * .068 + 46, 120, 4);
+    if ($('cidade').value.trim()) texto($('cidade').value.trim(), H * .068 + 96, '500 36px Montserrat, sans-serif', tema.suave);
+    yCursor = H * .20;
+    if (fotoImg) {
+      const fotoH = H * .245 * Number($('fotoTam').value) / 100;
+      const fotoW = Math.min(560, fotoH * 1.12) * Number($('fotoTam').value) / 100;
+      desenharFoto(cx, H * .125, fotoW, fotoH, $('fotoForma').value);
+      yCursor = H * .125 + fotoH + 86 * esp;
+    } else if (fotoGrande) {
+      // espaço reservado elegante quando ainda não subiu foto
+      const fotoH = H * .245, fotoW = 520;
+      ctx.strokeStyle = tema.destaque; ctx.globalAlpha = .55; ctx.lineWidth = 3; ctx.setLineDash([14, 12]);
+      caminhoFoto(cx, H * .125, fotoW, fotoH, $('fotoForma').value); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      texto('sua foto aqui', H * .125 + fotoH / 2, 'italic 500 46px "Playfair Display", Georgia, serif', tema.suave, true);
+      yCursor = H * .125 + fotoH + 86 * esp;
+    } else if (simbolo && layout !== 'minimal' && layout !== 'editorial') {
+      texto(simbolo + '   ' + simbolo + '   ' + simbolo, H * .185, '42px Georgia, serif', tema.destaque);
+      yCursor = H * .285;
+    } else {
+      yCursor = H * .27;
+    }
+  }
+
+  // título com respiro de verdade entre as linhas
+  const fonte = FONTES[$('fonte').value];
+  let tamTitulo = 148 * Number($('tituloTam').value) / 100;
+  if (H <= 1350) tamTitulo *= .9;
+  if (fotoImg || fotoGrande) tamTitulo *= .9;
+  tamTitulo = Math.round(tamTitulo);
+  const fonteTitulo = fonte.estilo + ' ' + fonte.peso + ' ' + tamTitulo + 'px ' + fonte.titulo;
+  const linhaTitulo = tamTitulo * 1.24 * esp;
+  const t1 = $('titulo1').value.trim(), t2 = $('titulo2').value.trim();
+  if (t1) { texto(t1, yCursor + tamTitulo * .5, fonteTitulo, tema.texto); yCursor += linhaTitulo; }
+  if (t2) { texto(t2, yCursor + tamTitulo * .5, fonteTitulo, tema.destaque); yCursor += linhaTitulo; }
+
+  const textoEscala = Number($('textoTam').value) / 100;
+  yCursor += 34 * esp;
+  if ($('servico').value.trim()) {
+    texto($('servico').value.trim(), yCursor + 30 * textoEscala, '600 ' + Math.round(56 * textoEscala) + 'px Montserrat, sans-serif', tema.suave);
+    yCursor += 88 * textoEscala * esp;
+  }
+  const fonteFrase = 'italic 500 ' + Math.round(46 * textoEscala) + 'px "Playfair Display", Georgia, serif';
+  const linhasFrase = $('frase').value.trim() ? quebrar($('frase').value.trim(), alinhado() ? W - 300 : W - 280, fonteFrase) : [];
+  linhasFrase.forEach(l => { texto(l, yCursor + 28 * textoEscala, fonteFrase, tema.suave); yCursor += 66 * textoEscala * esp; });
+
+  // caixa de detalhes com tamanho que se adapta ao espaço que sobrou
+  const linhas = $('detalhe').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 7);
+  const limiteCard = H * .878;
+  if (linhas.length) {
+    const cardTopo = Math.max(yCursor + 44 * esp, H * .655);
+    const passoMax = 92 * Number($('detalheTam').value) / 100 * esp;
+    const passo = Math.min(passoMax, (limiteCard - cardTopo - 52) / linhas.length);
+    if (passo > 34) {
+      const cardH = linhas.length * passo + 52;
+      if (layout === 'minimal') {
+        ctx.strokeStyle = tema.destaque; ctx.globalAlpha = .5; ctx.lineWidth = 2;
+        linhas.forEach((l, i) => {
+          const y = cardTopo + 40 + i * passo;
+          texto(l, y, '500 ' + Math.round(passo * .56) + 'px Montserrat, sans-serif', tema.texto);
+          if (i < linhas.length - 1) { ctx.beginPath(); ctx.moveTo(150, y + passo / 2); ctx.lineTo(W - 150, y + passo / 2); ctx.stroke(); }
+        });
+        ctx.globalAlpha = 1;
+      } else {
+        ctx.fillStyle = tema.cartao;
+        ctx.beginPath(); ctx.roundRect(120, cardTopo, W - 240, cardH, 36); ctx.fill();
+        ctx.strokeStyle = tema.destaque; ctx.globalAlpha = .55; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(120, cardTopo, W - 240, cardH, 36); ctx.stroke(); ctx.globalAlpha = 1;
+        if (layout === 'classico') {
+          ctx.globalAlpha = .3;
+          ctx.beginPath(); ctx.roundRect(134, cardTopo + 14, W - 268, cardH - 28, 28); ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        linhas.forEach((l, i) => texto(l, cardTopo + 52 + i * passo, '500 ' + Math.round(passo * .56) + 'px Montserrat, sans-serif', tema.texto));
+      }
+    }
+  }
+
+  // selo de preço
+  if ($('preco').value.trim()) {
+    ctx.save();
+    ctx.translate(W - 185, fotoGrande && fotoImg ? H * .50 : H * .205); ctx.rotate(.16);
+    ctx.fillStyle = tema.destaque;
+    ctx.beginPath(); ctx.arc(0, 0, 118, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+    ctx.beginPath(); ctx.arc(0, 0, 100, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '600 34px Montserrat, sans-serif'; ctx.fillText('por apenas', 0, -38);
+    const precoTxt = $('preco').value.trim();
+    ctx.font = '700 ' + (precoTxt.length <= 7 ? 58 : precoTxt.length <= 10 ? 46 : 38) + 'px Montserrat, sans-serif';
+    ctx.fillText(precoTxt, 0, 26);
+    ctx.restore();
+  }
+
+  // rodapé
+  texto($('cta').value, H * .918, '600 48px Montserrat, sans-serif', tema.suave);
+  texto($('whats').value || '', H * .918 + 70, '700 64px Montserrat, sans-serif', tema.texto);
+  if ($('assinatura').value.trim()) {
+    texto($('assinatura').value.trim(), H * .918 + 138, '52px "Great Vibes", cursive', tema.destaque);
+  }
+}
+
+$('modelo').addEventListener('change', () => { aplicarTextosModelo(false); desenhar(); });
+$('layout').addEventListener('change', () => {
+  if ($('layout').value === 'editorial') $('alinhamento').value = 'esquerda';
+  desenhar();
+});
+['formato', 'negocio', 'servico', 'frase', 'detalhe', 'preco', 'cidade', 'cta', 'whats', 'assinatura',
+ 'titulo1', 'titulo2', 'fonte', 'decor', 'tituloTam', 'textoTam', 'detalheTam', 'espacamento',
+ 'decorQtd', 'zoom', 'fotoTam', 'fotoForma', 'alinhamento', 'moldura']
+  .forEach(id => { $(id).addEventListener('input', desenhar); $(id).addEventListener('change', desenhar); });
+
+$('foto').addEventListener('change', e => {
+  const arquivo = e.target.files[0];
+  if (!arquivo) return;
+  const img = new Image();
+  img.onload = () => { fotoImg = img; desenhar(); };
+  img.src = URL.createObjectURL(arquivo);
+});
+$('removerFoto').onclick = () => { fotoImg = null; $('foto').value = ''; desenhar(); };
+
+$('surpreenda').onclick = () => {
+  const sorteio = lista => lista[Math.floor(Math.random() * lista.length)];
+  tema = sorteio(TEMAS);
+  document.querySelectorAll('.tema').forEach((e, i) => e.classList.toggle('ativo', TEMAS[i] === tema));
+  $('temaNome').textContent = tema.nome;
+  $('layout').value = sorteio(['arco', 'classico', 'minimal', 'glam', 'aquarela', 'editorial', 'fotodestaque']);
+  $('fonte').value = sorteio(Object.keys(FONTES));
+  $('decor').value = sorteio(Object.keys(DECOR).concat('nenhum'));
+  sincronizarPickers(); desenhar();
+};
+
+$('baixar').onclick = () => {
+  const a = document.createElement('a');
+  a.download = 'cliente-na-cadeira-' + $('modelo').value + '-' + $('formato').value + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+};
+$('copiarLegenda').onclick = async () => {
+  const textoLegenda = $('legendaLivre').value.trim() || MODELOS[$('modelo').value].legenda;
+  try { await navigator.clipboard.writeText(textoLegenda); $('copiarLegenda').textContent = 'Legenda copiada!'; }
+  catch (e) { $('copiarLegenda').textContent = 'Não consegui copiar — tente de novo'; }
+  setTimeout(() => $('copiarLegenda').textContent = 'Copiar legenda pronta para esse post', 2200);
+};
+
+try { desenhar(); } catch (e) {}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { desenhar(); } catch (e) {} });
+</script>
+<script>
+// vigia anti-tela-branca: se os seletores nao aparecerem, recarrega uma unica vez
+setTimeout(function () {
+  try {
+    if (document.querySelector('.pick')) { sessionStorage.removeItem('cncRecarregou'); return; }
+    if (!sessionStorage.getItem('cncRecarregou')) { sessionStorage.setItem('cncRecarregou', '1'); location.reload(); }
+  } catch (e) {}
+}, 900);
+</script>
+</body>
+</html>
