@@ -36,6 +36,7 @@
   <input id="email" type="email" autocomplete="username" placeholder="seu@email.com">
   <label for="senha">Senha de admin (ADMIN_SENHA da Vercel)</label>
   <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••••">
+  <button type="button" id="entrar" style="width:100%">Entrar</button>
   <p class="aviso" id="aviso"></p>
 
   <h2>Gerar códigos de acesso</h2>
@@ -77,6 +78,19 @@
       })
       .catch(function (e) { if (e.message !== 'admin') aviso.textContent = 'Falha de conexão.'; throw e; });
   }
+  document.getElementById('entrar').addEventListener('click', function () {
+    if (!document.getElementById('email').value.trim() ||
+        !document.getElementById('senha').value) {
+      aviso.textContent = 'Preenche e-mail e senha primeiro.';
+      return;
+    }
+    listar();
+  });
+  ['email', 'senha'].forEach(function (id) {
+    document.getElementById(id).addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') document.getElementById('entrar').click();
+    });
+  });
   document.getElementById('gerar').addEventListener('click', function () {
     chamar({ acao: 'gerar', plano: document.getElementById('plano').value,
              quantidade: parseInt(document.getElementById('qtd').value, 10) || 1 })
@@ -88,6 +102,7 @@
   });
   function listar() {
     chamar({ acao: 'listar' }).then(function (j) {
+      aviso.textContent = '✅ Você entrou. Pode gerar códigos e ver as usuárias abaixo.';
       document.getElementById('resumo').textContent =
         'Códigos: ' + j.codigos.total + ' gerados, ' + j.codigos.usados + ' usados.';
       var corpo = document.getElementById('corpo');
