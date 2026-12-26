@@ -32,6 +32,8 @@
 <body>
 <div class="wrap">
   <h1>Admin — Cliente na <span>Cadeira</span></h1>
+  <label for="email">E-mail de admin (ADMIN_EMAIL da Vercel)</label>
+  <input id="email" type="email" autocomplete="username" placeholder="seu@email.com">
   <label for="senha">Senha de admin (ADMIN_SENHA da Vercel)</label>
   <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••••">
   <p class="aviso" id="aviso"></p>
@@ -58,12 +60,15 @@
 <script>
 (function () {
   var aviso = document.getElementById('aviso');
-  function senha() { return document.getElementById('senha').value; }
+  function credenciais() {
+    return { email: document.getElementById('email').value.trim(),
+             senha: document.getElementById('senha').value };
+  }
   function chamar(corpo) {
     aviso.textContent = 'Carregando…';
     return fetch('/api/admin', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.assign({ senha: senha() }, corpo))
+      body: JSON.stringify(Object.assign(credenciais(), corpo))
     }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (r) {
         if (r.status >= 400) { aviso.textContent = r.j.erro || 'Erro.'; throw new Error('admin'); }
@@ -98,7 +103,7 @@
         btn.type = 'button'; btn.className = 'sec'; btn.style.margin = '0'; btn.style.padding = '8px 12px';
         btn.textContent = u.acesso_liberado ? 'Revogar' : 'Liberar';
         btn.addEventListener('click', function () {
-          chamar({ acao: u.acesso_liberado ? 'revogar' : 'liberar', email: u.email, plano: 'kit' })
+          chamar({ acao: u.acesso_liberado ? 'revogar' : 'liberar', emailUsuaria: u.email, plano: 'kit' })
             .then(listar).catch(function () {});
         });
         acao.appendChild(btn);
