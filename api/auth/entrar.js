@@ -50,6 +50,25 @@ module.exports = async (req, res) => {
          RETURNING id, email, nome, acesso_liberado, plano`,
         [email, senhaHash, nome]);
       const u = usuarios[0];
+      // Cadastro com codigo de acesso: consome o mesmo codigo aqui, sem
+      // pedir de novo na tela de ativacao.
+      if (!u.acesso_liberado && corpo.codigoAcesso) {
+        const codigoAcesso = lib.normalizarCodigoAcesso(corpo.codigoAcesso);
+        if (/^CC-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(codigoAcesso)) {
+          const usados = await lib.query(
+            `UPDATE codigos_acesso SET usado_por = $1, usado_em = now()
+             WHERE codigo_hash = $2 AND usado_por IS NULL
+             RETURNING plano`,
+            [u.id, lib.hashCodigoAcesso(codigoAcesso)]);
+          if (usados[0]) {
+            await lib.query(
+              'UPDATE users SET acesso_liberado = TRUE, plano = $1 WHERE id = $2',
+              [usados[0].plano, u.id]);
+            u.acesso_liberado = true;
+            u.plano = usados[0].plano;
+          }
+        }
+      }
       return lib.responder(res, 200,
         { email: u.email, nome: u.nome, acesso: u.acesso_liberado, plano: u.plano },
         { 'Set-Cookie': lib.cookieSessao(u.id) });

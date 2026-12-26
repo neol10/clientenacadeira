@@ -253,6 +253,9 @@
       <p>Te mando um código de 6 dígitos por e-mail. Com ele você cria (ou troca) sua senha. Confira também a caixa de spam.</p>
       <label for="cnc-email2">Seu e-mail</label>
       <input id="cnc-email2" type="email" autocomplete="email" placeholder="voce@email.com">
+      <label for="cnc-codigo-acesso-cadastro">Código de acesso da compra (primeiro acesso)</label>
+      <input id="cnc-codigo-acesso-cadastro" autocomplete="off" placeholder="CC-XXXX-XXXX" style="text-transform:uppercase">
+      <p style="font-size:13px;margin:6px 0 0">Ele chegou no e-mail de confirmação da compra. Se você já tem conta e só esqueceu a senha, pode deixar em branco.</p>
       <button type="button" class="cnc-btn" id="cnc-btn-pedir-codigo">Receber código por e-mail</button>
       <p class="cnc-ok" id="cnc-ok-codigo"></p>
       <label for="cnc-codigo">Código de 6 dígitos</label>
@@ -1401,7 +1404,7 @@ try { (function () {
   $('cnc-voltar-entrar').addEventListener('click', function () { mostrarTela('entrar'); });
   $('cnc-btn-pedir-codigo').addEventListener('click', function () {
     var btn = this; ocupado(btn, true); erro('cnc-erro-codigo', ''); $('cnc-ok-codigo').textContent = '';
-    api('POST', '/api/auth/codigo', { email: $('cnc-email2').value })
+    api('POST', '/api/auth/codigo', { email: $('cnc-email2').value, codigoAcesso: $('cnc-codigo-acesso-cadastro').value })
       .then(function (r) {
         ocupado(btn, false);
         if (r.status === 200) $('cnc-ok-codigo').textContent = 'Código enviado! Confira seu e-mail (e o spam).';
@@ -1413,7 +1416,8 @@ try { (function () {
     var btn = this; ocupado(btn, true); erro('cnc-erro-codigo', '');
     api('POST', '/api/auth/entrar', {
       email: $('cnc-email2').value, codigo: $('cnc-codigo').value.trim(),
-      novaSenha: $('cnc-nova-senha').value, nome: $('cnc-nome').value
+      novaSenha: $('cnc-nova-senha').value, nome: $('cnc-nome').value,
+      codigoAcesso: $('cnc-codigo-acesso-cadastro').value
     }).then(function (r) {
       ocupado(btn, false);
       if (r.status === 200) depoisDoLogin(r.j);

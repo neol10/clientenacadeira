@@ -1,6 +1,8 @@
 'use strict';
-/* POST /api/auth/codigo { email } — envia codigo de 6 digitos por e-mail.
-   Serve para primeiro acesso (criar senha) e para "esqueci a senha". */
+/* POST /api/auth/codigo { email, codigoAcesso? } — codigo de 6 digitos.
+   Trava de cadastro: e-mail NOVO so recebe codigo se trouxer um codigo de
+   acesso CC-XXXX-XXXX valido e nao usado (quem nao comprou nao cria conta
+   nem recebe e-mail). E-mail ja cadastrado (login/esqueci senha): normal. */
 const lib = require('../_lib');
 
 module.exports = async (req, res) => {
@@ -16,6 +18,24 @@ module.exports = async (req, res) => {
       return lib.responder(res, 429, { erro: 'Muitos códigos pedidos. Espere um pouco e tente de novo.' });
     }
     await lib.garantirTabelas();
+    const existentes = await lib.query(
+      'SELECT id FROM users WHERE email = $1', [email]);
+    if (!existentes[0]) {
+      const codigoAcesso = lib.normalizarCodigoAcesso(corpo.codigoAcesso);
+      let valido = false;
+      if (/^CC-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(codigoAcesso)) {
+        const achados = await lib.query(
+          `SELECT id FROM codigos_acesso
+           WHERE codigo_hash = $1 AND usado_por IS NULL`,
+          [lib.hashCodigoAcesso(codigoAcesso)]);
+        valido = !!achados[0];
+      }
+      if (!valido) {
+        return lib.responder(res, 403, {
+          erro: 'Para criar sua conta, informe o código de acesso que você recebeu na compra (CC-XXXX-XXXX). Ainda não comprou? Volte à página inicial.',
+        });
+      }
+    }
     const recentes = await lib.query(
       `SELECT count(*)::int AS total FROM codigos_email
        WHERE email = $1 AND criado_em > now() - interval '1 hour'`, [email]);

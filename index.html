@@ -252,19 +252,60 @@
   <a class="cta" data-checkout href="#preco">Quero o kit completo</a>
 </div>
 
+<div id="compra-modal" role="dialog" aria-label="Finalizar compra" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(43,18,32,.72);backdrop-filter:blur(4px);align-items:flex-end;justify-content:center">
+  <div style="background:#fff;width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:26px 22px calc(env(safe-area-inset-bottom,0px) + 26px);text-align:left">
+    <h3 style="margin:0 0 6px;font-size:21px;color:#6d2547">Quase lá! 💺</h3>
+    <p style="margin:0 0 16px;font-size:14.5px;color:#8a5a70;line-height:1.55">Informe seu melhor e-mail: é para ele que enviamos seu <b>código de acesso</b> logo após o pagamento. Confira se digitou certinho.</p>
+    <label for="compra-email" style="display:block;font-size:13.5px;font-weight:600;color:#6d2547;margin-bottom:6px">Seu e-mail</label>
+    <input id="compra-email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:1.5px solid #f0c9da;border-radius:14px;color:#3d2030">
+    <p id="compra-resumo" style="margin:14px 0 0;font-size:14.5px;color:#6d2547"></p>
+    <button type="button" id="compra-ir" class="cta" style="width:100%;border:0;cursor:pointer;margin-top:16px;text-align:center">Ir para o pagamento</button>
+    <p id="compra-erro" style="color:#b3261e;font-size:14px;min-height:20px;margin:12px 0 0"></p>
+    <button type="button" id="compra-fechar" style="display:block;width:100%;margin-top:6px;background:none;border:0;color:#c24d84;font-size:14.5px;font-weight:600;cursor:pointer">Voltar</button>
+  </div>
+</div>
+
 <script>
-  // Link do checkout InfinitePay (preencher ao criar o produto)
-  var CHECKOUT_URL = 'https://loja.infinitepay.io/newneo/nhi4108-cliente-na-cadeira-kit-completo';
-  var CHECKOUT_COMBO_URL = 'https://loja.infinitepay.io/newneo/ehr7116-cliente-na-cadeira-prompts-ilimitados';
+  // Checkout Integrado InfinitePay via /api/comprar (preco definido no servidor)
   var bumpCheck = document.getElementById('bump-check');
-  function checkoutAtual() { return (bumpCheck && bumpCheck.checked && CHECKOUT_COMBO_URL) ? CHECKOUT_COMBO_URL : CHECKOUT_URL; }
+  function planoAtual() { return (bumpCheck && bumpCheck.checked) ? 'combo' : 'kit'; }
   if (bumpCheck) bumpCheck.addEventListener('change', function () {
     var por = document.querySelector('.preco-card .por');
     if (por) por.innerHTML = bumpCheck.checked ? '<small>R$</small> 36<small>,90</small>' : '<small>R$</small> 27';
   });
+  var modal = document.getElementById('compra-modal');
+  function abrirModal() {
+    document.getElementById('compra-resumo').innerHTML = planoAtual() === 'combo'
+      ? 'Kit completo + Prompts Ilimitados — <b>R$ 36,90</b> · Pix ou cartão'
+      : 'Kit completo — <b>R$ 27</b> · Pix ou cartão';
+    document.getElementById('compra-erro').textContent = '';
+    modal.style.display = 'flex';
+    setTimeout(function () { document.getElementById('compra-email').focus(); }, 60);
+  }
+  function fecharModal() { modal.style.display = 'none'; }
   document.querySelectorAll('[data-checkout]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var url = checkoutAtual(); if (url) { e.preventDefault(); window.location.href = url; }
+    a.addEventListener('click', function (e) { e.preventDefault(); abrirModal(); });
+  });
+  document.getElementById('compra-fechar').addEventListener('click', fecharModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) fecharModal(); });
+  document.getElementById('compra-ir').addEventListener('click', function () {
+    var btn = this;
+    var email = document.getElementById('compra-email').value.trim();
+    var erroEl = document.getElementById('compra-erro');
+    erroEl.textContent = '';
+    btn.disabled = true; btn.textContent = 'Abrindo pagamento…';
+    fetch('/api/comprar', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, plano: planoAtual() })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; });
+    }).then(function (r) {
+      if (r.status === 200 && r.j.url) { window.location.href = r.j.url; return; }
+      btn.disabled = false; btn.textContent = 'Ir para o pagamento';
+      erroEl.textContent = r.j.erro || 'Não consegui abrir o pagamento. Confira o e-mail e tente de novo.';
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = 'Ir para o pagamento';
+      erroEl.textContent = 'Sem conexão. Confira a internet e tente de novo.';
     });
   });
 </script>
