@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Cliente na Cadeira — Gerador de Artes</title>
+<title>Cliente na Cadeira — Kit Completo</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,9 +111,77 @@
   .zoom-botoes { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 14px; z-index: 101; display: flex; gap: 8px; }
   .zoom-botoes button { width: 48px; height: 48px; margin: 0; padding: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 22px; border: 1px solid rgba(255,255,255,.35); }
   .zoom-dica { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); left: 0; right: 0; text-align: center; color: rgba(255,255,255,.75); font-size: 13px; z-index: 101; pointer-events: none; }
+
+  /* ===== abas do kit unificado ===== */
+  body { padding-top: 92px; }
+  .abas { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; gap: 6px;
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) 10px 10px;
+    background: rgba(253,243,246,.94); backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid #f3d3e0; }
+  .abas button { flex: 1; width: auto; margin: 0; padding: 12px 4px; border-radius: 14px;
+    border: 1.5px solid #ecc9d8; background: #fff; color: #7a2e52;
+    font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .abas button.ativa { background: linear-gradient(135deg,#c24d84,#9b4dca); color: #fff; border-color: transparent;
+    box-shadow: 0 8px 20px rgba(194,77,132,.35); }
+  body.escuro .abas { background: rgba(15,15,17,.95); border-bottom-color: #3d3d45; }
+  body.escuro .abas button { background: #26262c; border-color: #4a4a54; color: #fff; }
+  body.escuro .abas button.ativa { background: linear-gradient(135deg,#c73a74,#f06ba8); border-color: #ff9ec4; }
+  .aba { display: none; }
+  .aba.ativa { display: block; }
+  .preview { top: 84px; }
+  @media (max-width: 860px) {
+    body { padding-top: 84px; }
+    .abas button { font-size: 12.5px; padding: 11px 2px; }
+    .preview { top: 76px; }
+  }
+  .kit-wrap { max-width: 640px; margin: 0 auto; }
+  .kit-wrap h1 { font-size: 30px; }
+  .msg-grupo { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: #7a2e52; margin: 24px 0 10px; }
+  body.escuro .msg-grupo { color: #fff; }
+  .msg-item { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.88);
+    border: 1px solid #f3d3e0; border-radius: 18px; padding: 16px; margin-bottom: 10px;
+    box-shadow: 0 8px 22px rgba(194,77,132,.08); }
+  .msg-item p { flex: 1; min-width: 0; font-size: 15px; line-height: 1.55; overflow-wrap: break-word; }
+  .btn-copiar { width: auto; flex: 0 0 auto; margin: 0; padding: 10px 16px; border-radius: 12px;
+    background: linear-gradient(135deg,#c24d84,#9b4dca); color: #fff; font-size: 14px; font-weight: 700; }
+  body.escuro .msg-item { background: #1c1c20; border-color: #3d3d45; }
+  .cal-dia { background: rgba(255,255,255,.88); border: 1px solid #f3d3e0; border-radius: 18px;
+    padding: 14px 16px; margin-bottom: 10px; }
+  .cal-dia b { color: #c24d84; }
+  .cal-dia p { font-size: 14.5px; line-height: 1.5; margin-top: 3px; }
+  .cal-dia .stories { color: #8a5a70; font-size: 13.5px; }
+  body.escuro .cal-dia { background: #1c1c20; border-color: #3d3d45; }
+  body.escuro .cal-dia .stories { color: #d9d9e0; }
+  /* precificacao (escopada, ids prec-*) */
+  .prec-resultado { background: linear-gradient(135deg,#e75480,#c2185b); color: #fff; border-radius: 16px;
+    padding: 18px; text-align: center; margin-top: 18px; }
+  .prec-resultado small { display: block; opacity: .85; font-size: 13px; }
+  .prec-resultado strong { font-size: 38px; line-height: 1.1; }
+  .prec-resultado .prec-detalhe { font-size: 13px; opacity: .9; margin-top: 6px; }
+  .prec-salvar { background: #2b1220; color: #fff; }
+  body.escuro .prec-salvar { background: #f06ba8; color: #1c1c20; }
+  .prec-item { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: rgba(255,255,255,.88); border: 1px solid #f3d3e0; border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 10px; }
+  .prec-item b { display: block; font-size: 16px; }
+  .prec-item small { color: #8a5a70; }
+  .prec-item .prec-preco { font-size: 20px; font-weight: 800; color: #c2185b; white-space: nowrap; }
+  .prec-item .prec-x { width: auto; margin: 0; padding: 6px 10px; background: none; color: #8a5a70; font-size: 18px; }
+  body.escuro .prec-item { background: #1c1c20; border-color: #3d3d45; }
+  body.escuro .prec-item small { color: #d9d9e0; }
+  .prec-vazio { color: #8a5a70; text-align: center; padding: 18px; border: 1.5px dashed #f3d7e2; border-radius: 14px; }
+  body.escuro .prec-vazio { color: #d9d9e0; border-color: #4a4a54; }
+
 </style>
 </head>
 <body>
+<nav class="abas" aria-label="Abas do kit">
+  <button type="button" data-aba="artes">🎨 Artes</button>
+  <button type="button" data-aba="mensagens">💬 Mensagens</button>
+  <button type="button" data-aba="precificacao">💰 Precificação</button>
+  <button type="button" data-aba="calendario">📅 Calendário</button>
+</nav>
+<section class="aba ativa" id="aba-artes">
 <div class="wrap">
   <div class="topo">
     <h1>Cliente na <span>Cadeira</span></h1>
@@ -344,6 +412,68 @@ Sábado — 10h</textarea>
     </div>
   </div>
 </div>
+</section>
+
+<section class="aba" id="aba-mensagens">
+ <div class="kit-wrap">
+  <h1>Mensagens <span>prontas</span></h1>
+  <p class="sub">Preencha seus dados uma vez — eles entram nas mensagens automaticamente e ficam salvos neste aparelho. Depois é só tocar em Copiar e colar no WhatsApp.</p>
+  <div class="card">
+    <h2>Seus dados</h2>
+    <div class="dois">
+      <div><label for="msg-seu-nome">Seu nome</label><input id="msg-seu-nome" placeholder="Ex.: Ana" autocomplete="off"></div>
+      <div><label for="msg-bairro">Bairro / cidade</label><input id="msg-bairro" placeholder="Ex.: Centro, Limeira" autocomplete="off"></div>
+    </div>
+    <div class="tres">
+      <div><label for="msg-servico">Serviço</label><input id="msg-servico" placeholder="Ex.: unhas em gel" autocomplete="off"></div>
+      <div><label for="msg-valor">Valor</label><input id="msg-valor" placeholder="Ex.: R$ 74" autocomplete="off"></div>
+      <div><label for="msg-tempo">Tempo</label><input id="msg-tempo" placeholder="Ex.: 1h30" autocomplete="off"></div>
+    </div>
+    <p class="dica">Campos entre [colchetes] que você não preencher ficam marcados pra você trocar na hora de enviar.</p>
+  </div>
+  <div id="msg-lista"></div>
+ </div>
+</section>
+
+<section class="aba" id="aba-precificacao">
+ <div class="kit-wrap">
+  <h1>Cliente na <span>Cadeira</span> 💺</h1>
+  <p class="sub">Precifique sem chute: informe o custo e o tempo, a página calcula o preço sugerido com a sua margem.</p>
+  <div class="card">
+    <label for="prec-servico">Nome do serviço</label>
+    <input id="prec-servico" placeholder="Ex.: Unhas em gel" autocomplete="off">
+    <div class="dois">
+      <div><label for="prec-material">Material (R$)</label><input id="prec-material" inputmode="decimal" placeholder="12,00"></div>
+      <div><label for="prec-tempo">Tempo (minutos)</label><input id="prec-tempo" inputmode="numeric" placeholder="90"></div>
+    </div>
+    <div class="dois">
+      <div><label for="prec-hora">Sua hora vale (R$)</label><input id="prec-hora" inputmode="decimal" placeholder="30,00"></div>
+      <div><label for="prec-margem">Margem de lucro (%)</label><input id="prec-margem" inputmode="numeric" placeholder="30"></div>
+    </div>
+    <div class="prec-resultado">
+      <small>Preço sugerido</small>
+      <strong id="prec-preco">R$ 0</strong>
+      <div class="prec-detalhe" id="prec-detalhe">Preencha os campos acima</div>
+    </div>
+    <button type="button" class="prec-salvar" id="prec-salvar">Salvar na minha lista</button>
+  </div>
+  <h2 class="msg-grupo">Meus serviços</h2>
+  <div id="prec-lista"></div>
+  <p class="sub" style="text-align:center;margin-top:24px">Sua lista fica salva neste aparelho. Kit Cliente na Cadeira — NEWNEO</p>
+ </div>
+</section>
+
+<section class="aba" id="aba-calendario">
+ <div class="kit-wrap">
+  <h1>Calendário <span>30 dias</span></h1>
+  <p class="sub">Resultado gera desejo, bastidor gera confiança, agenda aberta gera horário marcado. Alterne os três — um dia de cada vez, sem pensar no que postar.</p>
+  <div id="cal-dias"></div>
+  <h1 style="margin-top:36px">30 legendas <span>prontas</span></h1>
+  <p class="sub">Toque em Copiar, cole no post e troque os campos entre [colchetes].</p>
+  <div id="cal-legendas"></div>
+ </div>
+</section>
+
 <div class="zoom-overlay" id="zoomOverlay">
   <img id="zoomImg" alt="Arte ampliada">
   <div class="zoom-botoes">
@@ -926,5 +1056,157 @@ setTimeout(function () {
   } catch (e) {}
 }, 900);
 </script>
+
+<script>
+/* ===== abas + mensagens + precificacao + calendario (cada aba isolada) ===== */
+function cncCopiar(texto, btn) {
+  function ok() { if (btn) { var t = btn.textContent; btn.textContent = 'Copiado ✓'; setTimeout(function(){ btn.textContent = t; }, 1600); } }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(texto).then(ok, function(){ cncCopiarFallback(texto); ok(); }); return; }
+  } catch (e) {}
+  cncCopiarFallback(texto); ok();
+}
+function cncCopiarFallback(texto) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  } catch (e) {}
+}
+try { /* abas */
+  var CNC_ABAS = ['artes','mensagens','precificacao','calendario'];
+  function cncMostrarAba(nome, atualizarHash) {
+    if (CNC_ABAS.indexOf(nome) < 0) nome = 'artes';
+    CNC_ABAS.forEach(function(a){
+      var sec = document.getElementById('aba-' + a);
+      if (sec) sec.classList.toggle('ativa', a === nome);
+    });
+    document.querySelectorAll('.abas button').forEach(function(b){
+      b.classList.toggle('ativa', b.getAttribute('data-aba') === nome);
+    });
+    try { localStorage.setItem('cnc-aba-ativa', nome); } catch (e) {}
+    if (atualizarHash) { try { history.replaceState(null, '', '#' + nome); } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.abas button').forEach(function(b){
+    b.addEventListener('click', function(){ cncMostrarAba(b.getAttribute('data-aba'), true); });
+  });
+  window.addEventListener('hashchange', function(){
+    cncMostrarAba((location.hash || '').replace('#',''), false);
+  });
+  var cncInicial = (location.hash || '').replace('#','');
+  if (CNC_ABAS.indexOf(cncInicial) < 0) {
+    try { cncInicial = localStorage.getItem('cnc-aba-ativa') || 'artes'; } catch (e) { cncInicial = 'artes'; }
+  }
+  cncMostrarAba(cncInicial, false);
+} catch (e) {}
+try { /* mensagens */
+  var CNC_MSG_GRUPOS = [{"grupo": "Primeiro contato", "itens": ["Oi, [nome]! Que bom te ver por aqui. Você quer informações sobre qual serviço?", "Oi! Sou a [seu nome], atendo em [bairro/cidade]. Me conta o que você procura que eu te passo valores e horários."]}, {"grupo": "\"Quanto custa?\"", "itens": ["O [serviço] é [valor] e leva em média [tempo]. Essa semana tenho [dia/horário] ou [dia/horário]. Qual fica melhor pra você?", "Te passo a tabela completa aqui. Se quiser, já deixo um horário reservado pra você sem compromisso até [prazo]."]}, {"grupo": "Objeção de preço", "itens": ["Entendo, [nome]. O valor inclui [material/produto de qualidade, higienização, garantia do serviço]. Se preferir, tenho a opção [serviço mais simples] por [valor].", "Sem problema pensar com calma. Só te aviso que os horários de [dia] costumam fechar rápido. Quer que eu te avise se abrir outro?"]}, {"grupo": "Cliente sumiu depois do preço", "itens": ["Oi, [nome], tudo bem? Passando só pra saber se você ainda quer agendar o [serviço]. Tenho um horário [dia] que pode te servir.", "Oi! Não quero te incomodar — se não for o momento, tudo bem. Quando quiser, é só me chamar por aqui."]}, {"grupo": "Confirmação e anti-falta", "itens": ["Horário confirmado: [serviço], [dia] às [hora], em [endereço/bairro]. Se precisar remarcar, me avisa com [x horas] de antecedência, por favor.", "Oi, [nome]! Lembrando do seu horário amanhã às [hora]. Posso confirmar sua presença?", "Para garantir seu horário, trabalho com sinal de [valor] que é abatido no atendimento. Te passo a chave Pix?"]}, {"grupo": "Remarcação e falta", "itens": ["Sem problema remarcar, [nome]. Tenho [opção 1] ou [opção 2]. Qual prefere?", "Oi, [nome], senti sua falta hoje. Aconteceu alguma coisa? Se quiser, remarco pra você essa semana."]}, {"grupo": "Pós-atendimento e retorno", "itens": ["Oi, [nome]! Como ficou o resultado em casa? Qualquer dúvida no cuidado, me chama.", "Já faz [tempo] do seu último [serviço] — geralmente é quando ele pede manutenção. Quer que eu reserve seu horário?", "Adorei te atender hoje! Se puder deixar uma avaliação/depoimento, me ajuda demais. Posso te mandar o link?"]}, {"grupo": "Reativação e indicação", "itens": ["Oi, [nome], faz tempo que você não aparece! Estou com horários novos essa semana e lembrei de você. Quer agendar?", "Tenho uma condição especial para clientes que voltam esse mês: [benefício real]. Quer aproveitar?", "Se você indicar uma amiga e ela agendar, vocês duas ganham [benefício real]. Posso te mandar a mensagem pronta pra encaminhar?", "Obrigada pela confiança de sempre, [nome]. Seu próximo horário já pode ficar reservado — quer deixar marcado?"]}];
+  var CNC_CAMPOS = [
+    ['msg-seu-nome', 'seu nome'], ['msg-bairro', 'bairro/cidade'],
+    ['msg-servico', 'serviço'], ['msg-valor', 'valor'], ['msg-tempo', 'tempo']
+  ];
+  var cncValores = {};
+  try { cncValores = JSON.parse(localStorage.getItem('cnc-mensagens-campos') || '{}'); } catch (e) {}
+  function cncPreencher(texto) {
+    CNC_CAMPOS.forEach(function(par){
+      var v = (cncValores[par[1]] || '').trim();
+      if (v) texto = texto.split('[' + par[1] + ']').join(v);
+    });
+    return texto;
+  }
+  function cncRenderMensagens() {
+    var el = document.getElementById('msg-lista');
+    el.innerHTML = '';
+    CNC_MSG_GRUPOS.forEach(function(g){
+      var h = document.createElement('h2'); h.className = 'msg-grupo'; h.textContent = g.grupo; el.appendChild(h);
+      g.itens.forEach(function(item){
+        var texto = cncPreencher(item);
+        var div = document.createElement('div'); div.className = 'msg-item';
+        var p = document.createElement('p'); p.textContent = texto;
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-copiar'; btn.textContent = 'Copiar';
+        btn.addEventListener('click', function(){ cncCopiar(texto, btn); });
+        div.appendChild(p); div.appendChild(btn); el.appendChild(div);
+      });
+    });
+  }
+  CNC_CAMPOS.forEach(function(par){
+    var input = document.getElementById(par[0]);
+    if (!input) return;
+    input.value = cncValores[par[1]] || '';
+    input.addEventListener('input', function(){
+      cncValores[par[1]] = input.value;
+      try { localStorage.setItem('cnc-mensagens-campos', JSON.stringify(cncValores)); } catch (e) {}
+      cncRenderMensagens();
+    });
+  });
+  cncRenderMensagens();
+} catch (e) {}
+try { /* precificacao — mesma logica e mesma chave do /planilha */
+  var prec$ = function(id){ return document.getElementById(id); };
+  var precNum = function(v){ var n = parseFloat(String(v).replace(/\./g,'').replace(',','.')); return isNaN(n) ? 0 : n; };
+  var precBrl = function(v){ return 'R$ ' + v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var precLista = [];
+  try { precLista = JSON.parse(localStorage.getItem('cnc-precificacao') || '[]'); } catch (e) {}
+  function precCalc() {
+    var material = precNum(prec$('prec-material').value), tempo = precNum(prec$('prec-tempo').value),
+        hora = precNum(prec$('prec-hora').value), margem = precNum(prec$('prec-margem').value);
+    var custo = material + (tempo/60) * hora;
+    var preco = custo * (1 + margem/100);
+    prec$('prec-preco').textContent = preco > 0 ? ('R$ ' + Math.round(preco).toLocaleString('pt-BR')) : 'R$ 0';
+    prec$('prec-detalhe').textContent = custo > 0
+      ? ('Custo total ' + precBrl(custo) + ' · lucro de ' + precBrl(preco - custo) + ' por atendimento')
+      : 'Preencha os campos acima';
+    return { custo: custo, preco: preco };
+  }
+  ['prec-material','prec-tempo','prec-hora','prec-margem'].forEach(function(id){
+    prec$(id).addEventListener('input', precCalc);
+  });
+  function precPersist() { try { localStorage.setItem('cnc-precificacao', JSON.stringify(precLista)); } catch (e) {} }
+  function precRender() {
+    var el = prec$('prec-lista');
+    if (!precLista.length) { el.innerHTML = '<div class="prec-vazio">Nenhum serviço salvo ainda.<br>Calcule o primeiro aqui em cima 👆</div>'; return; }
+    el.innerHTML = precLista.map(function(s,i){
+      return '<div class="prec-item"><div><b>' + String(s.nome).replace(/</g,'&lt;') + '</b><small>custo ' + precBrl(s.custo) + ' · margem ' + s.margem + '%</small></div>' +
+        '<div style="display:flex;align-items:center"><span class="prec-preco">R$ ' + Math.round(s.preco).toLocaleString('pt-BR') + '</span>' +
+        '<button type="button" class="prec-x" data-i="' + i + '" aria-label="Remover">✕</button></div></div>';
+    }).join('');
+    el.querySelectorAll('.prec-x').forEach(function(b){
+      b.onclick = function(){ precLista.splice(+b.getAttribute('data-i'), 1); precPersist(); precRender(); };
+    });
+  }
+  prec$('prec-salvar').onclick = function(){
+    var nome = prec$('prec-servico').value.trim() || 'Serviço sem nome';
+    var r = precCalc();
+    if (r.preco <= 0) { alert('Preencha material, tempo e valor da hora primeiro.'); return; }
+    precLista.unshift({ nome: nome, custo: r.custo, preco: r.preco, margem: precNum(prec$('prec-margem').value) });
+    precPersist(); precRender();
+    prec$('prec-servico').value = ''; prec$('prec-material').value = ''; prec$('prec-tempo').value = ''; precCalc();
+  };
+  precCalc(); precRender();
+} catch (e) {}
+try { /* calendario + legendas */
+  var CNC_DIAS = [{"dia": 1, "feed": "Resultado da semana + legenda 1", "stories": "Enquete: \"você prefere [opção A] ou [opção B]?\""}, {"dia": 2, "feed": "Bastidor: seu espaço/materiais organizados", "stories": "Agenda da semana aberta"}, {"dia": 3, "feed": "Dica rápida de cuidado em casa", "stories": "Caixa de perguntas"}, {"dia": 4, "feed": "Antes/depois (com autorização da cliente)", "stories": "Últimos horários"}, {"dia": 5, "feed": "Erro comum que estraga o resultado", "stories": "Bastidor de atendimento"}, {"dia": 6, "feed": "Resultado + legenda de prova social", "stories": "Repost de elogio/depoimento real"}, {"dia": 7, "feed": "Descanso ou repost do melhor da semana", "stories": "\"Amanhã abro a agenda da semana\""}, {"dia": 8, "feed": "Resultado + legenda 8", "stories": "Enquete de cor/estilo"}, {"dia": 9, "feed": "Como funciona o atendimento (passo a passo)", "stories": "Agenda aberta"}, {"dia": 10, "feed": "Dica: quanto tempo dura o resultado", "stories": "Bastidor"}, {"dia": 11, "feed": "Antes/depois", "stories": "Últimos horários"}, {"dia": 12, "feed": "Mito x verdade da sua área", "stories": "Caixa de perguntas"}, {"dia": 13, "feed": "Resultado de cliente fiel", "stories": "Depoimento real"}, {"dia": 14, "feed": "Bastidor: você estudando/treinando", "stories": "Agenda da próxima semana"}, {"dia": 15, "feed": "Resultado + legenda 15", "stories": "Enquete"}, {"dia": 16, "feed": "Tabela de serviços (arte do gerador)", "stories": "\"Qual serviço você quer conhecer?\""}, {"dia": 17, "feed": "Dica de cuidado pós-atendimento", "stories": "Bastidor"}, {"dia": 18, "feed": "Antes/depois", "stories": "Últimos horários"}, {"dia": 19, "feed": "Por que o barato sai caro (sem atacar ninguém)", "stories": "Caixa de perguntas"}, {"dia": 20, "feed": "Resultado + legenda 20", "stories": "Repost de cliente"}, {"dia": 21, "feed": "Descanso/repost", "stories": "Agenda aberta"}, {"dia": 22, "feed": "Resultado da semana", "stories": "Enquete"}, {"dia": 23, "feed": "Bastidor: higienização/materiais", "stories": "Confiança: seu processo"}, {"dia": 24, "feed": "Dica rápida", "stories": "Agenda aberta"}, {"dia": 25, "feed": "Antes/depois", "stories": "Últimos horários"}, {"dia": 26, "feed": "Perguntas frequentes (carrossel)", "stories": "Caixa de perguntas"}, {"dia": 27, "feed": "Resultado + legenda 27", "stories": "Depoimento real"}, {"dia": 28, "feed": "Promoção/combo do mês (se fizer sentido)", "stories": "Contagem regressiva honesta"}, {"dia": 29, "feed": "Resultado favorito do mês", "stories": "\"Agenda de [mês] aberta\""}, {"dia": 30, "feed": "Agradecimento + convite para indicar uma amiga", "stories": "Indicação: quem indicar ganha [benefício real]"}];
+  var CNC_LEGENDAS = ["Começando a semana do jeito que eu amo: [serviço] feito com calma e capricho. 💅 Agenda aberta em [cidade] — chama no WhatsApp pelo link da bio.", "Bastidor que ninguém vê: tudo organizado e higienizado antes de você sentar na cadeira. Seu horário está te esperando.", "Dica rápida: para o resultado durar mais, evite [erro comum] nas primeiras 24h. Salva esse post pra não esquecer.", "Antes e depois de hoje. A diferença está nos detalhes — e é isso que eu entrego em cada atendimento. Quer o seu? Link na bio.", "O erro que mais vejo: [erro]. Ele encurta a duração do seu [serviço]. Aqui eu te explico o jeito certo no atendimento.", "Cliente que volta é o melhor elogio. Obrigada pela confiança, [nome]! Agenda da semana aberta.", "Domingo de descanso por aqui, mas a agenda da semana já está aberta. Garante seu horário no link da bio.", "[Cor/estilo] da semana: simples, elegante e combina com tudo. Você usaria? Comenta aqui.", "Como funciona meu atendimento: avaliação, [etapas], finalização e dica de cuidado em casa. Sem pressa, sem improviso.", "\"Quanto tempo dura?\" Depende do seu cuidado em casa — em média [tempo]. No atendimento eu te passo o passo a passo.", "Transformação de hoje finalizada. Arrasta pra ver o antes. Horários livres essa semana: chama no WhatsApp.", "Mito ou verdade? [Mito comum]. A verdade é [explicação simples]. Salva pra consultar depois.", "Atender quem já confia no meu trabalho é outro nível de alegria. Obrigada, [nome]!", "Estudando e treinando para entregar cada vez melhor. Quem senta na minha cadeira merece o meu melhor.", "Resultado de hoje com aquele acabamento que eu amo. Agenda aberta em [bairro/cidade].", "Tabela atualizada dos serviços. Qualquer dúvida, me chama no WhatsApp que eu explico sem compromisso.", "Cuidado em casa que faz diferença: [dica]. Pequenos hábitos, resultado durando muito mais.", "Antes/depois sem filtro, do jeitinho que saiu da cadeira. Quer esse resultado? Link na bio.", "Preço baixo demais geralmente significa material fraco ou pressa. Aqui você paga por segurança, durabilidade e capricho.", "[Estilo] escolhido pela cliente de hoje. Eu só executei com carinho. Agenda aberta!", "Repostando um dos resultados mais pedidos por aqui. Ele pode ser o seu essa semana.", "Semana começando com agenda aberta e muita vontade de te atender bem. Chama no WhatsApp.", "Higienização não é detalhe, é obrigação. Mostro meu processo porque sua segurança vem primeiro.", "Dica de profissional: [dica prática]. Faz diferença no resultado final, pode confiar.", "Últimos horários da semana. Se você estava esperando um sinal, é esse. Link na bio.", "Respondi as perguntas que mais recebo: duração, cuidado, formas de pagamento e como agendar. Arrasta pro lado.", "Cliente satisfeita, profissional feliz. Obrigada por confiar, [nome]!", "Combo do mês: [serviço A] + [serviço B] por [valor], só até [data real]. Horários limitados pela minha agenda, sem pegadinha.", "Meu resultado favorito do mês. Que venham muitos outros — agenda de [mês] aberta.", "Obrigada a cada cliente que sentou na minha cadeira esse mês. Indica uma amiga? Quem indicar ganha [benefício real e cumprível]."];
+  var elDias = document.getElementById('cal-dias');
+  CNC_DIAS.forEach(function(d){
+    var div = document.createElement('div'); div.className = 'cal-dia';
+    var b = document.createElement('b'); b.textContent = 'Dia ' + d.dia;
+    var p1 = document.createElement('p'); p1.textContent = '📸 ' + d.feed;
+    var p2 = document.createElement('p'); p2.className = 'stories'; p2.textContent = '⭕ Stories: ' + d.stories;
+    div.appendChild(b); div.appendChild(p1); div.appendChild(p2); elDias.appendChild(div);
+  });
+  var elLeg = document.getElementById('cal-legendas');
+  CNC_LEGENDAS.forEach(function(texto, i){
+    var div = document.createElement('div'); div.className = 'msg-item';
+    var p = document.createElement('p'); p.textContent = (i+1) + '. ' + texto;
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-copiar'; btn.textContent = 'Copiar';
+    btn.addEventListener('click', function(){ cncCopiar(texto, btn); });
+    div.appendChild(p); div.appendChild(btn); elLeg.appendChild(div);
+  });
+} catch (e) {}
+</script>
+
 </body>
 </html>
