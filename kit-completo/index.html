@@ -174,7 +174,111 @@
 
 </style>
 </head>
-<body>
+<body class="cnc-bloqueado">
+<style>
+  /* ===== conta + trava de acesso (gate) ===== */
+  body.cnc-bloqueado .abas, body.cnc-bloqueado section.aba { display: none !important; }
+  #cnc-gate { position: fixed; inset: 0; z-index: 200; overflow-y: auto;
+    background: linear-gradient(160deg,#fff5f9,#fdeef4 55%,#f6e8ff);
+    display: flex; align-items: flex-start; justify-content: center; padding: 28px 16px 48px; }
+  body.escuro #cnc-gate { background: #101013; }
+  .cnc-cartao { width: 100%; max-width: 420px; background: rgba(255,255,255,.94);
+    border: 1px solid #f3d3e0; border-radius: 24px; padding: 28px 24px;
+    box-shadow: 0 18px 50px rgba(194,77,132,.16); }
+  body.escuro .cnc-cartao { background: #1c1c20; border-color: #3d3d45; color: #fff; }
+  .cnc-cartao h1 { font-size: 27px; margin: 0 0 4px; }
+  .cnc-cartao h1 span { color: #c24d84; }
+  .cnc-cartao p { font-size: 15px; line-height: 1.55; color: #6d4a5c; }
+  body.escuro .cnc-cartao p { color: #d9d9e0; }
+  .cnc-cartao label { display: block; font-size: 13.5px; font-weight: 600; margin: 16px 0 5px; }
+  .cnc-cartao input { width: 100%; min-width: 0; padding: 13px 14px; font-size: 16px;
+    border: 1.5px solid #f0c9da; border-radius: 14px; background: #fff; color: #3d2030; }
+  body.escuro .cnc-cartao input { background: #26262c; border-color: #4a4a54; color: #fff; }
+  .cnc-btn { width: 100%; margin-top: 20px; padding: 15px; border: 0; border-radius: 14px;
+    background: linear-gradient(135deg,#c73a74,#f06ba8); color: #fff;
+    font-size: 16px; font-weight: 700; cursor: pointer; }
+  .cnc-btn:disabled { opacity: .55; }
+  .cnc-link { display: block; width: 100%; margin-top: 14px; background: none; border: 0;
+    color: #c24d84; font-size: 14.5px; font-weight: 600; cursor: pointer; text-align: center;
+    text-decoration: none; }
+  body.escuro .cnc-link { color: #ff9ec4; }
+  .cnc-erro { color: #b3261e; font-size: 14px; min-height: 20px; margin-top: 12px; }
+  .cnc-ok { color: #1e7d46; font-size: 14px; margin-top: 12px; }
+  .cnc-tela { display: none; }
+  .cnc-tela.ativa { display: block; }
+  #cnc-salvo { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    z-index: 150; background: rgba(30,20,28,.88); color: #fff; font-size: 13px;
+    padding: 8px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .3s; }
+  #cnc-salvo.mostrar { opacity: 1; }
+  .cnc-fav { width: auto; flex: 0 0 auto; margin: 0; padding: 8px 10px; border-radius: 12px;
+    border: 1.5px solid #f0c9da; background: #fff; color: #c9a3b5; font-size: 17px; cursor: pointer; }
+  .cnc-fav.ativa { color: #f5a623; border-color: #f5c86b; background: #fff8ea; }
+  body.escuro .cnc-fav { background: #26262c; border-color: #4a4a54; }
+  .cnc-feito { display: flex; align-items: center; gap: 9px; margin-top: 10px;
+    font-size: 14.5px; font-weight: 600; color: #c24d84; cursor: pointer; }
+  .cnc-feito input { width: 21px; height: 21px; accent-color: #c73a74; }
+  .cal-dia.cnc-dia-feito { opacity: .62; }
+  .cal-dia.cnc-dia-feito b { text-decoration: line-through; }
+  .cnc-progresso { background: rgba(255,255,255,.88); border: 1px solid #f3d3e0;
+    border-radius: 18px; padding: 16px 18px; margin-bottom: 16px; }
+  body.escuro .cnc-progresso { background: #1c1c20; border-color: #3d3d45; }
+  .cnc-progresso b { color: #c24d84; }
+  .cnc-barra { height: 12px; border-radius: 999px; background: #f6dce8; margin-top: 10px; overflow: hidden; }
+  body.escuro .cnc-barra { background: #33333b; }
+  .cnc-barra i { display: block; height: 100%; width: 0; border-radius: 999px;
+    background: linear-gradient(90deg,#c73a74,#f06ba8); transition: width .4s; }
+  .cnc-usada.ativa { background: #1e7d46 !important; }
+</style>
+<div id="cnc-gate" role="dialog" aria-label="Entrar no kit">
+  <div class="cnc-cartao">
+    <h1>Cliente na <span>Cadeira</span> 💺</h1>
+
+    <div class="cnc-tela ativa" id="cnc-tela-carregando">
+      <p>Carregando sua conta…</p>
+    </div>
+
+    <div class="cnc-tela" id="cnc-tela-entrar">
+      <p>Entre para abrir seu kit. Seu progresso fica salvo na sua conta, em qualquer aparelho.</p>
+      <label for="cnc-email">Seu e-mail</label>
+      <input id="cnc-email" type="email" autocomplete="email" placeholder="voce@email.com">
+      <label for="cnc-senha">Senha</label>
+      <input id="cnc-senha" type="password" autocomplete="current-password" placeholder="Sua senha">
+      <button type="button" class="cnc-btn" id="cnc-btn-entrar">Entrar</button>
+      <p class="cnc-erro" id="cnc-erro-entrar"></p>
+      <button type="button" class="cnc-link" id="cnc-ir-codigo">Primeiro acesso ou esqueci a senha — receber código por e-mail</button>
+    </div>
+
+    <div class="cnc-tela" id="cnc-tela-codigo">
+      <p>Te mando um código de 6 dígitos por e-mail. Com ele você cria (ou troca) sua senha. Confira também a caixa de spam.</p>
+      <label for="cnc-email2">Seu e-mail</label>
+      <input id="cnc-email2" type="email" autocomplete="email" placeholder="voce@email.com">
+      <button type="button" class="cnc-btn" id="cnc-btn-pedir-codigo">Receber código por e-mail</button>
+      <p class="cnc-ok" id="cnc-ok-codigo"></p>
+      <label for="cnc-codigo">Código de 6 dígitos</label>
+      <input id="cnc-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+      <label for="cnc-nome">Seu nome (opcional)</label>
+      <input id="cnc-nome" autocomplete="name" placeholder="Ex.: Ana">
+      <label for="cnc-nova-senha">Crie sua senha (mín. 10 caracteres)</label>
+      <input id="cnc-nova-senha" type="password" autocomplete="new-password" placeholder="Senha nova">
+      <button type="button" class="cnc-btn" id="cnc-btn-codigo">Entrar com o código</button>
+      <p class="cnc-erro" id="cnc-erro-codigo"></p>
+      <button type="button" class="cnc-link" id="cnc-voltar-entrar">Já tenho senha — voltar</button>
+    </div>
+
+    <div class="cnc-tela" id="cnc-tela-ativar">
+      <p id="cnc-ativar-texto">Sua conta foi criada! Agora ative o kit com o código que você recebeu na compra.</p>
+      <label for="cnc-codigo-acesso">Código de acesso</label>
+      <input id="cnc-codigo-acesso" autocomplete="off" placeholder="CC-XXXX-XXXX" style="text-transform:uppercase">
+      <button type="button" class="cnc-btn" id="cnc-btn-ativar">Ativar meu kit</button>
+      <p class="cnc-erro" id="cnc-erro-ativar"></p>
+      <a class="cnc-link" href="/">Ainda não comprei — quero o kit</a>
+      <button type="button" class="cnc-link" id="cnc-trocar-conta">Entrar com outra conta</button>
+    </div>
+  </div>
+</div>
+<div id="cnc-salvo" aria-live="polite"></div>
+
 <nav class="abas" aria-label="Abas do kit">
   <button type="button" data-aba="artes">🎨 Artes</button>
   <button type="button" data-aba="mensagens">💬 Mensagens</button>
@@ -1206,6 +1310,410 @@ try { /* calendario + legendas */
     div.appendChild(p); div.appendChild(btn); elLeg.appendChild(div);
   });
 } catch (e) {}
+</script>
+
+<script>
+/* ===== conta, trava de acesso e sincronizacao (isolado em try/catch) ===== */
+try { (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var progresso = null;      // objeto sincronizado com a conta
+  var carregado = false;     // progresso do servidor ja aplicado
+  var timerSalvar = null;
+  var pendente = false;
+
+  function padrao() {
+    return {
+      calendario: { diasFeitos: [], legendasUsadas: [] },
+      mensagens: { campos: {}, favoritas: [] },
+      precificacao: [],
+      artes: { nome: '', instagram: '', cidade: '', telefone: '', temaFavorito: '' },
+      abaAtiva: 'artes'
+    };
+  }
+  function lerLocal(chave, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(chave) || 'null'); return v == null ? fallback : v; }
+    catch (e) { return fallback; }
+  }
+  function gravarLocal(chave, valor) {
+    try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) {}
+  }
+  function mostrarSalvo(texto) {
+    var el = $('cnc-salvo'); if (!el) return;
+    el.textContent = texto; el.classList.add('mostrar');
+    clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('mostrar'); }, 1800);
+  }
+  function api(metodo, caminho, corpo) {
+    return fetch(caminho, {
+      method: metodo, credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: corpo ? JSON.stringify(corpo) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        return { status: r.status, j: j };
+      });
+    });
+  }
+
+  /* ---------- telas do gate ---------- */
+  function mostrarTela(nome) {
+    ['carregando', 'entrar', 'codigo', 'ativar'].forEach(function (t) {
+      var el = $('cnc-tela-' + t);
+      if (el) el.classList.toggle('ativa', t === nome);
+    });
+  }
+  function bloquear() {
+    document.body.classList.add('cnc-bloqueado');
+    var gate = $('cnc-gate'); if (gate) gate.style.display = 'flex';
+  }
+  function desbloquear() {
+    document.body.classList.remove('cnc-bloqueado');
+    var gate = $('cnc-gate'); if (gate) gate.style.display = 'none';
+    injetarSair();
+  }
+  function erro(id, texto) { var el = $(id); if (el) el.textContent = texto || ''; }
+  function ocupado(btn, sim) { if (btn) btn.disabled = !!sim; }
+
+  function depoisDoLogin(conta) {
+    gravarLocal('cnc-conta-cache', conta);
+    if (!conta.acesso) {
+      bloquear(); mostrarTela('ativar');
+      $('cnc-ativar-texto').textContent =
+        'Conta de ' + conta.email + ' criada! Agora ative o kit com o código que você recebeu na compra.';
+      return;
+    }
+    desbloquear();
+    carregarProgresso();
+  }
+
+  $('cnc-btn-entrar').addEventListener('click', function () {
+    var btn = this; ocupado(btn, true); erro('cnc-erro-entrar', '');
+    api('POST', '/api/auth/entrar', { email: $('cnc-email').value, senha: $('cnc-senha').value })
+      .then(function (r) {
+        ocupado(btn, false);
+        if (r.status === 200) depoisDoLogin(r.j);
+        else erro('cnc-erro-entrar', r.j.erro || 'Não consegui entrar. Tente de novo.');
+      })
+      .catch(function () { ocupado(btn, false); erro('cnc-erro-entrar', 'Sem conexão. Confira a internet e tente de novo.'); });
+  });
+  $('cnc-ir-codigo').addEventListener('click', function () {
+    $('cnc-email2').value = $('cnc-email').value; mostrarTela('codigo');
+  });
+  $('cnc-voltar-entrar').addEventListener('click', function () { mostrarTela('entrar'); });
+  $('cnc-btn-pedir-codigo').addEventListener('click', function () {
+    var btn = this; ocupado(btn, true); erro('cnc-erro-codigo', ''); $('cnc-ok-codigo').textContent = '';
+    api('POST', '/api/auth/codigo', { email: $('cnc-email2').value })
+      .then(function (r) {
+        ocupado(btn, false);
+        if (r.status === 200) $('cnc-ok-codigo').textContent = 'Código enviado! Confira seu e-mail (e o spam).';
+        else erro('cnc-erro-codigo', r.j.erro || 'Não consegui enviar o código.');
+      })
+      .catch(function () { ocupado(btn, false); erro('cnc-erro-codigo', 'Sem conexão. Tente de novo.'); });
+  });
+  $('cnc-btn-codigo').addEventListener('click', function () {
+    var btn = this; ocupado(btn, true); erro('cnc-erro-codigo', '');
+    api('POST', '/api/auth/entrar', {
+      email: $('cnc-email2').value, codigo: $('cnc-codigo').value.trim(),
+      novaSenha: $('cnc-nova-senha').value, nome: $('cnc-nome').value
+    }).then(function (r) {
+      ocupado(btn, false);
+      if (r.status === 200) depoisDoLogin(r.j);
+      else erro('cnc-erro-codigo', r.j.erro || 'Não consegui entrar com esse código.');
+    }).catch(function () { ocupado(btn, false); erro('cnc-erro-codigo', 'Sem conexão. Tente de novo.'); });
+  });
+  $('cnc-btn-ativar').addEventListener('click', function () {
+    var btn = this; ocupado(btn, true); erro('cnc-erro-ativar', '');
+    api('POST', '/api/auth/ativar', { codigo: $('cnc-codigo-acesso').value })
+      .then(function (r) {
+        ocupado(btn, false);
+        if (r.status === 200) {
+          var cache = lerLocal('cnc-conta-cache', {});
+          cache.acesso = true; cache.plano = r.j.plano;
+          depoisDoLogin(cache);
+        } else erro('cnc-erro-ativar', r.j.erro || 'Não consegui ativar com esse código.');
+      })
+      .catch(function () { ocupado(btn, false); erro('cnc-erro-ativar', 'Sem conexão. Tente de novo.'); });
+  });
+  $('cnc-trocar-conta').addEventListener('click', function () {
+    api('POST', '/api/auth/sair').catch(function () {});
+    try { localStorage.removeItem('cnc-conta-cache'); } catch (e) {}
+    mostrarTela('entrar');
+  });
+  function injetarSair() {
+    if ($('cnc-btn-sair')) return;
+    var nav = document.querySelector('.abas'); if (!nav) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'cnc-btn-sair'; btn.textContent = 'Sair';
+    btn.style.flex = '0 0 auto';
+    btn.addEventListener('click', function () {
+      api('POST', '/api/auth/sair').catch(function () {});
+      try {
+        localStorage.removeItem('cnc-conta-cache');
+        localStorage.removeItem('cnc-progresso-cache');
+      } catch (e) {}
+      carregado = false; progresso = null;
+      bloquear(); mostrarTela('entrar');
+    });
+    nav.appendChild(btn);
+  }
+
+  /* ---------- progresso: carregar, migrar, aplicar ---------- */
+  function progressoLocal() {
+    var p = padrao();
+    p.mensagens.campos = lerLocal('cnc-mensagens-campos', {});
+    p.precificacao = lerLocal('cnc-precificacao', []);
+    try { p.abaAtiva = localStorage.getItem('cnc-aba-ativa') || 'artes'; } catch (e) {}
+    return p;
+  }
+  function unir(a, b) {
+    var vistos = {}, saida = [];
+    (a || []).concat(b || []).forEach(function (x) {
+      if (!vistos[x]) { vistos[x] = 1; saida.push(x); }
+    });
+    return saida;
+  }
+  function mesclar(servidor, local) {
+    var p = padrao();
+    servidor = servidor || {};
+    var cal = servidor.calendario || {}, msg = servidor.mensagens || {}, art = servidor.artes || {};
+    p.calendario.diasFeitos = unir(cal.diasFeitos, local.calendario.diasFeitos);
+    p.calendario.legendasUsadas = unir(cal.legendasUsadas, local.calendario.legendasUsadas);
+    p.mensagens.favoritas = unir(msg.favoritas, local.mensagens.favoritas);
+    p.mensagens.campos = Object.assign({}, local.mensagens.campos, msg.campos || {});
+    Object.keys(p.mensagens.campos).forEach(function (k) {
+      if (!p.mensagens.campos[k] && local.mensagens.campos[k]) p.mensagens.campos[k] = local.mensagens.campos[k];
+    });
+    var chaves = {};
+    p.precificacao = (servidor.precificacao || []).concat(local.precificacao || []).filter(function (s) {
+      var chave = (s.nome || '') + '|' + Math.round(s.preco || 0);
+      if (chaves[chave]) return false; chaves[chave] = 1; return true;
+    });
+    p.artes = Object.assign({}, local.artes, art);
+    p.abaAtiva = servidor.abaAtiva || local.abaAtiva || 'artes';
+    return p;
+  }
+
+  function carregarProgresso() {
+    api('GET', '/api/progresso').then(function (r) {
+      if (r.status !== 200) throw new Error('progresso ' + r.status);
+      var local = progressoLocal();
+      progresso = mesclar(r.j.dados, local);
+      carregado = true;
+      gravarLocal('cnc-progresso-cache', progresso);
+      aplicarProgresso();
+      agendarSalvar(); // sobe a migracao do navegador, se houver
+    }).catch(function () {
+      // offline: usa o cache deste aparelho (conta ja ativada aqui antes)
+      progresso = lerLocal('cnc-progresso-cache', null) || progressoLocal();
+      carregado = true;
+      aplicarProgresso();
+      mostrarSalvo('Offline — salvando neste aparelho');
+    });
+  }
+
+  function aplicarProgresso() {
+    try { aplicarMensagens(); } catch (e) {}
+    try { aplicarArtes(); } catch (e) {}
+    try { injetarCalendario(); atualizarCalendario(); } catch (e) {}
+    try { injetarEstrelas(); } catch (e) {}
+    try { aplicarPrecificacao(); } catch (e) {}
+  }
+
+  function aplicarMensagens() {
+    var mapa = { 'msg-seu-nome': 'seu nome', 'msg-bairro': 'bairro/cidade',
+      'msg-servico': 'serviço', 'msg-valor': 'valor', 'msg-tempo': 'tempo' };
+    Object.keys(mapa).forEach(function (id) {
+      var input = $(id), valor = (progresso.mensagens.campos || {})[mapa[id]];
+      if (input && valor && input.value !== valor) {
+        input.value = valor;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  }
+  function aplicarArtes() {
+    var pares = [['negocio', progresso.artes.nome], ['cidade', progresso.artes.cidade],
+      ['whats', progresso.artes.telefone || progresso.artes.instagram]];
+    pares.forEach(function (par) {
+      var input = $(par[0]);
+      if (input && par[1] && input.value !== par[1]) {
+        input.value = par[1];
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+  function aplicarPrecificacao() {
+    var atual = lerLocal('cnc-precificacao', []);
+    if (JSON.stringify(atual) === JSON.stringify(progresso.precificacao)) return;
+    gravarLocal('cnc-precificacao', progresso.precificacao);
+    // a lista da aba ja foi lida na abertura; recarrega uma unica vez
+    try {
+      if (!sessionStorage.getItem('cnc-sync-reload')) {
+        sessionStorage.setItem('cnc-sync-reload', '1');
+        location.reload();
+      }
+    } catch (e) {}
+  }
+
+  /* ---------- calendario: feito + barra ---------- */
+  function injetarCalendario() {
+    var dias = document.querySelectorAll('#cal-dias .cal-dia');
+    if (dias.length && !$('cnc-progresso-cal')) {
+      var caixa = document.createElement('div');
+      caixa.className = 'cnc-progresso'; caixa.id = 'cnc-progresso-cal';
+      caixa.innerHTML = '<b id="cnc-progresso-texto">0 de 30 dias feitos</b>' +
+        '<div class="cnc-barra"><i id="cnc-progresso-barra"></i></div>';
+      $('cal-dias').parentNode.insertBefore(caixa, $('cal-dias'));
+    }
+    dias.forEach(function (div, i) {
+      if (div.querySelector('.cnc-feito')) return;
+      var rotulo = document.createElement('label');
+      rotulo.className = 'cnc-feito';
+      var caixa2 = document.createElement('input');
+      caixa2.type = 'checkbox'; caixa2.dataset.dia = String(i + 1);
+      caixa2.addEventListener('change', function () {
+        var dia = i + 1, lista = progresso.calendario.diasFeitos;
+        var pos = lista.indexOf(dia);
+        if (caixa2.checked && pos < 0) lista.push(dia);
+        if (!caixa2.checked && pos >= 0) lista.splice(pos, 1);
+        atualizarCalendario(); agendarSalvar();
+      });
+      rotulo.appendChild(caixa2);
+      rotulo.appendChild(document.createTextNode('Feito ✓'));
+      div.appendChild(rotulo);
+    });
+    document.querySelectorAll('#cal-legendas .msg-item').forEach(function (div, i) {
+      if (div.querySelector('.cnc-usada')) return;
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn-copiar cnc-usada'; btn.textContent = 'Marcar usada';
+      btn.addEventListener('click', function () {
+        var lista = progresso.calendario.legendasUsadas, pos = lista.indexOf(i + 1);
+        if (pos < 0) lista.push(i + 1); else lista.splice(pos, 1);
+        atualizarCalendario(); agendarSalvar();
+      });
+      div.appendChild(btn);
+    });
+  }
+  function atualizarCalendario() {
+    var feitos = progresso.calendario.diasFeitos;
+    document.querySelectorAll('#cal-dias .cal-dia').forEach(function (div, i) {
+      var feito = feitos.indexOf(i + 1) >= 0;
+      div.classList.toggle('cnc-dia-feito', feito);
+      var caixa = div.querySelector('.cnc-feito input');
+      if (caixa) caixa.checked = feito;
+    });
+    document.querySelectorAll('#cal-legendas .msg-item').forEach(function (div, i) {
+      var btn = div.querySelector('.cnc-usada');
+      if (!btn) return;
+      var usada = progresso.calendario.legendasUsadas.indexOf(i + 1) >= 0;
+      btn.classList.toggle('ativa', usada);
+      btn.textContent = usada ? 'Usada ✓' : 'Marcar usada';
+    });
+    var texto = $('cnc-progresso-texto'), barra = $('cnc-progresso-barra');
+    if (texto) texto.textContent = feitos.length + ' de 30 dias feitos' +
+      (feitos.length === 30 ? ' — mês completo! 🎉' : '');
+    if (barra) barra.style.width = Math.round(feitos.length / 30 * 100) + '%';
+  }
+
+  /* ---------- mensagens: favoritas ---------- */
+  function injetarEstrelas() {
+    document.querySelectorAll('#msg-lista .msg-item').forEach(function (div, i) {
+      if (div.querySelector('.cnc-fav')) return;
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'cnc-fav';
+      btn.setAttribute('aria-label', 'Favoritar mensagem');
+      var fav = progresso && progresso.mensagens.favoritas.indexOf(i) >= 0;
+      btn.textContent = fav ? '★' : '☆';
+      btn.classList.toggle('ativa', fav);
+      btn.addEventListener('click', function () {
+        var lista = progresso.mensagens.favoritas, pos = lista.indexOf(i);
+        if (pos < 0) lista.push(i); else lista.splice(pos, 1);
+        btn.textContent = pos < 0 ? '★' : '☆';
+        btn.classList.toggle('ativa', pos < 0);
+        agendarSalvar();
+      });
+      div.insertBefore(btn, div.firstChild);
+    });
+  }
+  try {
+    var listaMsg = $('msg-lista');
+    if (listaMsg && window.MutationObserver) {
+      new MutationObserver(function () { if (carregado) injetarEstrelas(); })
+        .observe(listaMsg, { childList: true });
+    }
+  } catch (e) {}
+
+  /* ---------- salvar (debounce + cache offline) ---------- */
+  function agendarSalvar() {
+    if (!carregado || !progresso) return;
+    gravarLocal('cnc-progresso-cache', progresso);
+    pendente = true;
+    clearTimeout(timerSalvar);
+    timerSalvar = setTimeout(salvarAgora, 1200);
+  }
+  function salvarAgora() {
+    if (!pendente) return;
+    pendente = false;
+    mostrarSalvo('Salvando…');
+    api('PUT', '/api/progresso', { dados: progresso }).then(function (r) {
+      if (r.status === 200) mostrarSalvo('Salvo na sua conta ✓');
+      else { pendente = true; mostrarSalvo('Offline — salvo neste aparelho'); }
+    }).catch(function () {
+      pendente = true; mostrarSalvo('Offline — salvo neste aparelho');
+    });
+  }
+  window.addEventListener('online', salvarAgora);
+
+  /* captura o que as abas existentes ja salvam no navegador */
+  try {
+    var setItemOriginal = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function (chave, valor) {
+      setItemOriginal(chave, valor);
+      if (!carregado || !progresso) return;
+      try {
+        if (chave === 'cnc-mensagens-campos') {
+          progresso.mensagens.campos = JSON.parse(valor || '{}'); agendarSalvar();
+        } else if (chave === 'cnc-precificacao') {
+          progresso.precificacao = JSON.parse(valor || '[]'); agendarSalvar();
+        } else if (chave === 'cnc-aba-ativa') {
+          progresso.abaAtiva = valor; agendarSalvar();
+        }
+      } catch (e) {}
+    };
+  } catch (e) {}
+
+  /* artes: nome/cidade/telefone e tema favorito */
+  [['negocio', 'nome'], ['cidade', 'cidade'], ['whats', 'telefone']].forEach(function (par) {
+    var input = $(par[0]);
+    if (!input) return;
+    input.addEventListener('input', function () {
+      if (!carregado || !progresso) return;
+      progresso.artes[par[1]] = input.value;
+      agendarSalvar();
+    });
+  });
+  try {
+    var temas = $('temas');
+    if (temas) temas.addEventListener('click', function () {
+      setTimeout(function () {
+        if (!carregado || !progresso) return;
+        var nome = $('temaNome');
+        if (nome && nome.textContent) { progresso.artes.temaFavorito = nome.textContent.trim(); agendarSalvar(); }
+      }, 60);
+    });
+  } catch (e) {}
+
+  /* ---------- abertura ---------- */
+  bloquear(); mostrarTela('carregando');
+  api('GET', '/api/auth/eu').then(function (r) {
+    if (r.status === 200) { depoisDoLogin(r.j); return; }
+    try { localStorage.removeItem('cnc-conta-cache'); } catch (e) {}
+    mostrarTela('entrar');
+  }).catch(function () {
+    var cache = lerLocal('cnc-conta-cache', null);
+    if (cache && cache.acesso) { desbloquear(); carregarProgresso(); }
+    else mostrarTela('entrar');
+  });
+})(); } catch (e) {}
 </script>
 
 </body>
