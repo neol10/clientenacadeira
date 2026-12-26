@@ -241,7 +241,7 @@ module.exports = {
   hashSenha, verificarSenha,
   hashCodigoEmail, gerarCodigoEmail,
   gerarCodigoAcesso, normalizarCodigoAcesso, hashCodigoAcesso,
-  assinarSessao, validarSessao, cookieSessao, cookieLimpar, usuarioDaSessao,
+  assinarSessao, validarSessao, cookieSessao, cookieLimpar, usuarioDaSessao, lerCookie,
   responder, lerCorpo, emailValido, normalizarEmail, ipDoPedido, rateLimit,
   enviarCodigoEmail,
 };

@@ -33,8 +33,24 @@ module.exports = async (req, res) => {
       return lib.responder(res, 429, { erro: 'Muitas tentativas. Espere alguns minutos.' });
     }
     const corpo = await lib.lerCorpo(req);
-    if (!credenciaisConferem(corpo.email, corpo.senha)) {
-      return lib.responder(res, 401, { erro: 'E-mail ou senha de admin incorretos.' });
+    const acaoPedido = String(corpo.acao || '');
+    const sessaoAdmin = lib.validarSessao(lib.lerCookie(req, 'cnc_admin')) === 'admin';
+    if (acaoPedido === 'entrar') {
+      if (!credenciaisConferem(corpo.email, corpo.senha)) {
+        return lib.responder(res, 401, { erro: 'E-mail ou senha incorretos.' });
+      }
+      return lib.responder(res, 200, { ok: true }, {
+        'Set-Cookie': 'cnc_admin=' + lib.assinarSessao('admin') +
+          '; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=' + (7 * 24 * 60 * 60),
+      });
+    }
+    if (acaoPedido === 'sair') {
+      return lib.responder(res, 200, { ok: true }, {
+        'Set-Cookie': 'cnc_admin=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0',
+      });
+    }
+    if (!sessaoAdmin && !credenciaisConferem(corpo.email, corpo.senha)) {
+      return lib.responder(res, 401, { erro: 'Entre com e-mail e senha para continuar.' });
     }
     await lib.garantirTabelas();
     const acao = String(corpo.acao || '');

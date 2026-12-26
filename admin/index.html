@@ -10,125 +10,249 @@
   * { box-sizing: border-box; }
   body { font-family: system-ui, Arial, sans-serif; background: #141116; color: #f2eef4;
          margin: 0; padding: 24px 16px 60px; }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  h1 { font-size: 24px; } h1 span { color: #f06ba8; }
-  h2 { font-size: 17px; margin-top: 32px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; } h1 span { color: #f06ba8; }
+  .sub { color: #cbbfd4; font-size: 14px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin-top: 34px; }
   label { display: block; font-size: 13px; color: #cbbfd4; margin: 12px 0 4px; }
   input, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #4a3f52;
                   background: #1f1a24; color: #fff; font-size: 16px; }
   button { margin-top: 14px; padding: 13px 20px; border: 0; border-radius: 12px; cursor: pointer;
            background: linear-gradient(135deg,#c73a74,#f06ba8); color: #fff; font-weight: 700; font-size: 15px; }
   button.sec { background: #2c2533; }
+  button:disabled { opacity: .55; cursor: wait; }
   .linha { display: flex; gap: 10px; } .linha > div { flex: 1; }
+  .card { background: #1c1721; border: 1px solid #332a3d; border-radius: 18px; padding: 20px; }
   .codigos { background: #1f1a24; border: 1px dashed #f06ba8; border-radius: 14px;
              padding: 16px; margin-top: 16px; font-family: monospace; font-size: 18px;
              line-height: 1.9; white-space: pre-wrap; word-break: break-all; display: none; }
-  .aviso { color: #ffb3cd; font-size: 14px; margin-top: 10px; min-height: 20px; }
+  .aviso { font-size: 14px; margin-top: 12px; min-height: 20px; color: #ffb3cd; }
+  .aviso.ok { color: #7ee2a8; }
+  .topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .topo button { margin-top: 0; padding: 10px 16px; }
   table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
   td, th { padding: 9px 8px; border-bottom: 1px solid #332a3d; text-align: left; word-break: break-all; }
   .ok { color: #7ee2a8; } .nao { color: #ff9e9e; }
+  .mini { color: #cbbfd4; font-size: 13px; }
+  @media (max-width: 560px) { th:nth-child(2), td:nth-child(2) { display: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Admin — Cliente na <span>Cadeira</span></h1>
-  <label for="email">E-mail de admin (ADMIN_EMAIL da Vercel)</label>
-  <input id="email" type="email" autocomplete="username" placeholder="seu@email.com">
-  <label for="senha">Senha de admin (ADMIN_SENHA da Vercel)</label>
-  <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••••">
-  <button type="button" id="entrar" style="width:100%">Entrar</button>
-  <p class="aviso" id="aviso"></p>
-
-  <h2>Gerar códigos de acesso</h2>
-  <div class="linha">
-    <div><label for="plano">Plano</label>
-      <select id="plano"><option value="kit">Kit R$ 27</option><option value="combo">Combo R$ 36,90</option></select></div>
-    <div><label for="qtd">Quantidade</label>
-      <input id="qtd" type="number" min="1" max="50" value="1"></div>
+  <!-- LOGIN -->
+  <div id="tela-login">
+    <h1>Admin — Cliente na <span>Cadeira</span></h1>
+    <p class="sub">Entre para gerar códigos de acesso e ver as clientes.</p>
+    <div class="card">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" placeholder="seu@email.com">
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password" placeholder="••••••••••">
+      <button type="button" id="entrar" style="width:100%">Entrar</button>
+      <p class="aviso" id="aviso-login"></p>
+    </div>
   </div>
-  <button type="button" id="gerar">Gerar código(s)</button>
-  <div class="codigos" id="codigos"></div>
-  <p style="color:#cbbfd4;font-size:13px">O código aparece uma única vez aqui. Copie e mande na entrega pós-compra. No banco fica só o hash.</p>
 
-  <h2>Usuárias</h2>
-  <button type="button" class="sec" id="listar">Carregar lista</button>
-  <div id="resumo" style="margin-top:12px;color:#cbbfd4"></div>
-  <table id="tabela" style="display:none">
-    <thead><tr><th>E-mail</th><th>Nome</th><th>Acesso</th><th>Plano</th><th></th></tr></thead>
-    <tbody id="corpo"></tbody>
-  </table>
+  <!-- PAINEL -->
+  <div id="tela-painel" style="display:none">
+    <div class="topo">
+      <div>
+        <h1>Admin — Cliente na <span>Cadeira</span></h1>
+        <p class="sub" id="resumo">Carregando…</p>
+      </div>
+      <button type="button" class="sec" id="sair">Sair</button>
+    </div>
+
+    <h2>Gerar códigos de acesso</h2>
+    <div class="linha">
+      <div><label for="plano">Plano</label>
+        <select id="plano"><option value="kit">Kit R$ 27</option><option value="combo">Combo R$ 36,90</option></select></div>
+      <div><label for="qtd">Quantidade</label>
+        <input id="qtd" type="number" min="1" max="50" value="1"></div>
+    </div>
+    <button type="button" id="gerar">Gerar código(s)</button>
+    <div class="codigos" id="codigos"></div>
+    <button type="button" class="sec" id="copiar" style="display:none">Copiar código(s)</button>
+    <p class="mini">O código aparece uma única vez aqui. Copie e mande na entrega pós-compra.</p>
+
+    <h2>Clientes</h2>
+    <label for="busca">Buscar por e-mail ou nome</label>
+    <input id="busca" type="search" placeholder="digite para filtrar…">
+    <button type="button" class="sec" id="atualizar">Atualizar lista</button>
+    <table id="tabela" style="display:none">
+      <thead><tr><th>E-mail</th><th>Nome</th><th>Cadastro</th><th>Acesso</th><th>Plano</th><th></th></tr></thead>
+      <tbody id="corpo"></tbody>
+    </table>
+    <p class="mini" id="vazio" style="display:none">Nenhuma cliente ainda.</p>
+    <p class="aviso" id="aviso"></p>
+  </div>
 </div>
 <script>
 (function () {
+  var avisoLogin = document.getElementById('aviso-login');
   var aviso = document.getElementById('aviso');
-  function credenciais() {
-    return { email: document.getElementById('email').value.trim(),
-             senha: document.getElementById('senha').value };
-  }
+  var clientes = [];
+
   function chamar(corpo) {
-    aviso.textContent = 'Carregando…';
     return fetch('/api/admin', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.assign(credenciais(), corpo))
-    }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
-      .then(function (r) {
-        if (r.status >= 400) { aviso.textContent = r.j.erro || 'Erro.'; throw new Error('admin'); }
-        aviso.textContent = '';
-        return r.j;
-      })
-      .catch(function (e) { if (e.message !== 'admin') aviso.textContent = 'Falha de conexão.'; throw e; });
+      body: JSON.stringify(corpo)
+    }).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, j: j }; });
+    }).then(function (r) {
+      if (r.status >= 400) throw new Error(r.j.erro || 'Erro.');
+      return r.j;
+    });
   }
-  document.getElementById('entrar').addEventListener('click', function () {
-    if (!document.getElementById('email').value.trim() ||
-        !document.getElementById('senha').value) {
-      aviso.textContent = 'Preenche e-mail e senha primeiro.';
-      return;
-    }
-    listar();
-  });
+  function mostrarPainel() {
+    document.getElementById('tela-login').style.display = 'none';
+    document.getElementById('tela-painel').style.display = 'block';
+  }
+  function mostrarLogin(msg) {
+    document.getElementById('tela-painel').style.display = 'none';
+    document.getElementById('tela-login').style.display = 'block';
+    if (msg) { avisoLogin.textContent = msg; avisoLogin.className = 'aviso'; }
+  }
+
+  function entrar() {
+    var email = document.getElementById('email').value.trim();
+    var senha = document.getElementById('senha').value;
+    if (!email || !senha) { avisoLogin.textContent = 'Preenche e-mail e senha primeiro.'; return; }
+    var btn = document.getElementById('entrar');
+    btn.disabled = true; btn.textContent = 'Entrando…';
+    chamar({ acao: 'entrar', email: email, senha: senha })
+      .then(function () {
+        document.getElementById('senha').value = '';
+        mostrarPainel();
+        return listar();
+      })
+      .catch(function (e) { avisoLogin.textContent = e.message; })
+      .then(function () { btn.disabled = false; btn.textContent = 'Entrar'; });
+  }
+  document.getElementById('entrar').addEventListener('click', entrar);
   ['email', 'senha'].forEach(function (id) {
     document.getElementById(id).addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') document.getElementById('entrar').click();
+      if (e.key === 'Enter') entrar();
     });
   });
+  document.getElementById('sair').addEventListener('click', function () {
+    chamar({ acao: 'sair' }).catch(function () {}).then(function () { mostrarLogin('Você saiu.'); });
+  });
+
   document.getElementById('gerar').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true; btn.textContent = 'Gerando…';
     chamar({ acao: 'gerar', plano: document.getElementById('plano').value,
              quantidade: parseInt(document.getElementById('qtd').value, 10) || 1 })
       .then(function (j) {
         var el = document.getElementById('codigos');
         el.style.display = 'block';
         el.textContent = j.codigos.join('\n');
-      }).catch(function () {});
+        document.getElementById('copiar').style.display = 'inline-block';
+        aviso.textContent = 'Código gerado. Copie agora — ele não aparece de novo.';
+        aviso.className = 'aviso ok';
+        return listar(true);
+      })
+      .catch(function (e) { aviso.textContent = e.message; aviso.className = 'aviso'; })
+      .then(function () { btn.disabled = false; btn.textContent = 'Gerar código(s)'; });
   });
-  function listar() {
-    chamar({ acao: 'listar' }).then(function (j) {
-      aviso.textContent = '✅ Você entrou. Pode gerar códigos e ver as usuárias abaixo.';
-      document.getElementById('resumo').textContent =
-        'Códigos: ' + j.codigos.total + ' gerados, ' + j.codigos.usados + ' usados.';
-      var corpo = document.getElementById('corpo');
-      corpo.innerHTML = '';
-      j.usuarias.forEach(function (u) {
-        var tr = document.createElement('tr');
-        function td(txt, cls) { var c = document.createElement('td'); c.textContent = txt || '—'; if (cls) c.className = cls; tr.appendChild(c); return c; }
-        td(u.email); td(u.nome);
-        td(u.acesso_liberado ? 'liberado' : 'sem acesso', u.acesso_liberado ? 'ok' : 'nao');
-        td(u.plano);
-        var acao = td('');
-        var btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'sec'; btn.style.margin = '0'; btn.style.padding = '8px 12px';
-        btn.textContent = u.acesso_liberado ? 'Revogar' : 'Liberar';
-        btn.addEventListener('click', function () {
-          chamar({ acao: u.acesso_liberado ? 'revogar' : 'liberar', emailUsuaria: u.email, plano: 'kit' })
-            .then(listar).catch(function () {});
-        });
-        acao.appendChild(btn);
-        corpo.appendChild(tr);
-      });
-      document.getElementById('tabela').style.display = j.usuarias.length ? 'table' : 'none';
-      if (!j.usuarias.length) document.getElementById('resumo').textContent += ' Nenhuma usuária ainda.';
-    }).catch(function () {});
+  document.getElementById('copiar').addEventListener('click', function () {
+    var texto = document.getElementById('codigos').textContent;
+    var btn = this;
+    function feito() { btn.textContent = 'Copiado ✓'; setTimeout(function () { btn.textContent = 'Copiar código(s)'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(feito).catch(function () { selecionar(); });
+    } else selecionar();
+    function selecionar() {
+      var r = document.createRange();
+      r.selectNodeContents(document.getElementById('codigos'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); feito(); } catch (e) {}
+    }
+  });
+
+  function dataBR(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d)) return '—';
+    return d.toLocaleDateString('pt-BR');
   }
-  document.getElementById('listar').addEventListener('click', listar);
+  function desenhar() {
+    var termo = document.getElementById('busca').value.trim().toLowerCase();
+    var lista = clientes.filter(function (u) {
+      return !termo || (u.email || '').toLowerCase().indexOf(termo) >= 0 ||
+             (u.nome || '').toLowerCase().indexOf(termo) >= 0;
+    });
+    var corpo = document.getElementById('corpo');
+    corpo.innerHTML = '';
+    lista.forEach(function (u) {
+      var tr = document.createElement('tr');
+      function td(txt, cls) {
+        var c = document.createElement('td');
+        c.textContent = txt || '—';
+        if (cls) c.className = cls;
+        tr.appendChild(c); return c;
+      }
+      td(u.email); td(u.nome); td(dataBR(u.criado_em));
+      td(u.acesso_liberado ? 'liberado' : 'sem acesso', u.acesso_liberado ? 'ok' : 'nao');
+      td(u.plano === 'combo' ? 'Combo' : 'Kit');
+      var acao = td('');
+      if (u.acesso_liberado) {
+        var btnRev = document.createElement('button');
+        btnRev.type = 'button'; btnRev.className = 'sec';
+        btnRev.style.margin = '0'; btnRev.style.padding = '8px 12px';
+        btnRev.textContent = 'Revogar';
+        btnRev.addEventListener('click', function () {
+          chamar({ acao: 'revogar', emailUsuaria: u.email })
+            .then(function () { return listar(true); })
+            .catch(function (e) { aviso.textContent = e.message; aviso.className = 'aviso'; });
+        });
+        acao.appendChild(btnRev);
+      } else {
+        var sel = document.createElement('select');
+        sel.style.width = 'auto'; sel.style.padding = '8px'; sel.style.fontSize = '14px';
+        sel.innerHTML = '<option value="kit">Kit</option><option value="combo">Combo</option>';
+        var btnLib = document.createElement('button');
+        btnLib.type = 'button'; btnLib.className = 'sec';
+        btnLib.style.margin = '0 0 0 6px'; btnLib.style.padding = '8px 12px';
+        btnLib.textContent = 'Liberar';
+        btnLib.addEventListener('click', function () {
+          chamar({ acao: 'liberar', emailUsuaria: u.email, plano: sel.value })
+            .then(function () { return listar(true); })
+            .catch(function (e) { aviso.textContent = e.message; aviso.className = 'aviso'; });
+        });
+        acao.appendChild(sel); acao.appendChild(btnLib);
+      }
+      corpo.appendChild(tr);
+    });
+    document.getElementById('tabela').style.display = lista.length ? 'table' : 'none';
+    document.getElementById('vazio').style.display = clientes.length ? 'none' : 'block';
+    if (clientes.length && !lista.length) {
+      document.getElementById('vazio').style.display = 'block';
+      document.getElementById('vazio').textContent = 'Nenhuma cliente com esse termo.';
+    } else if (!clientes.length) {
+      document.getElementById('vazio').textContent = 'Nenhuma cliente ainda.';
+    }
+  }
+  function listar(manterAviso) {
+    return chamar({ acao: 'listar' }).then(function (j) {
+      clientes = j.usuarias || [];
+      document.getElementById('resumo').textContent =
+        clientes.length + ' cliente(s) · códigos: ' + j.codigos.total +
+        ' gerados, ' + j.codigos.usados + ' usados.';
+      if (!manterAviso) { aviso.textContent = ''; }
+      desenhar();
+    }).catch(function (e) {
+      if (/Entre com/.test(e.message)) mostrarLogin();
+      else { aviso.textContent = e.message; aviso.className = 'aviso'; }
+      throw e;
+    });
+  }
+  document.getElementById('atualizar').addEventListener('click', function () { listar().catch(function () {}); });
+  document.getElementById('busca').addEventListener('input', desenhar);
+
+  // Se já tiver sessão de admin, abre direto no painel.
+  listar().then(mostrarPainel).catch(function () { mostrarLogin(); });
 })();
 </script>
 </body>
