@@ -113,6 +113,23 @@
   .cta-fixo .cta { flex: 1; text-align: center; padding: 15px 10px; font-size: 16px; }
   @media (min-width: 880px) { .cta-fixo { display: none; } footer { padding-bottom: 34px; } }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1671547184439558');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1671547184439558&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -267,6 +284,7 @@
 
 <script>
   // Checkout Integrado InfinitePay via /api/comprar (preco definido no servidor)
+  if (window.fbq) fbq('track', 'ViewContent', { content_name: 'Cliente na Cadeira — Kit Completo', content_ids: ['kit'], content_type: 'product', value: 27, currency: 'BRL' });
   var bumpCheck = document.getElementById('bump-check');
   function planoAtual() { return (bumpCheck && bumpCheck.checked) ? 'combo' : 'kit'; }
   if (bumpCheck) bumpCheck.addEventListener('change', function () {
@@ -293,6 +311,9 @@
     var email = document.getElementById('compra-email').value.trim();
     var erroEl = document.getElementById('compra-erro');
     erroEl.textContent = '';
+    var valorPlano = planoAtual() === 'combo' ? 36.90 : 27;
+    if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: planoAtual() === 'combo' ? 'Cliente na Cadeira + Prompts Ilimitados' : 'Cliente na Cadeira — Kit Completo', content_ids: [planoAtual()], content_type: 'product', value: valorPlano, currency: 'BRL' });
+    try { sessionStorage.setItem('cnc-compra', JSON.stringify({ plano: planoAtual(), valor: valorPlano })); } catch (e) {}
     btn.disabled = true; btn.textContent = 'Abrindo pagamento…';
     fetch('/api/comprar', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
