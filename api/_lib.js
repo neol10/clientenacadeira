@@ -252,40 +252,64 @@ async function enviarCodigoEmail(email, codigo) {
 async function enviarEntregaEmail(email, codigoAcesso, plano) {
   const combo = plano === 'combo';
   const link = 'https://clientenacadeira.newneo.com.br/kit-completo';
-  const extra = combo
-    ? '<p>Seu combo também inclui os <b>Prompts Ilimitados do Estúdio NEWNEO</b>. ' +
-      'Se ainda não recebeu o acesso a eles, fale com a gente pelo Instagram @newneo.br.</p>'
+  const extraHtml = combo
+    ? '<tr><td style="padding:0 28px 8px;font-size:15px;line-height:1.6;color:#5b3a4a">' +
+      'Seu combo também inclui os <b>Prompts Ilimitados do Estúdio NEWNEO</b>. ' +
+      'Se ainda não recebeu o acesso a eles, fale com a gente pelo Instagram ' +
+      '<a href="https://instagram.com/newneo.br" style="color:#c24d84;font-weight:bold;text-decoration:none">@newneo.br</a>.</td></tr>'
     : '';
-  await enviarEmail(email, 'Compra confirmada! Seu acesso ao Cliente na Cadeira 💺',
-    '<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#3d2030">' +
-    '<h2 style="color:#c24d84">Cliente na Cadeira 💺</h2>' +
-    '<p>Pagamento confirmado — obrigada pela compra!</p>' +
-    '<p>Seu <b>código de acesso</b> (guarde, ele é de uso único):</p>' +
-    '<p style="font-size:30px;font-weight:bold;letter-spacing:3px;color:#6d2547">' + codigoAcesso + '</p>' +
-    '<p><b>Primeiro acesso, passo a passo:</b></p>' +
-    '<ol style="line-height:1.7">' +
-    '<li>Abra <a href="' + link + '">' + link + '</a></li>' +
-    '<li>Toque em "Primeiro acesso ou esqueci a senha"</li>' +
-    '<li>Informe este e-mail e o código de acesso acima</li>' +
-    '<li>Receba o código de 6 dígitos, crie sua senha e entre — o kit já abre liberado</li></ol>' +
-    extra +
-    '<p>Guarde este e-mail. Dúvidas? Instagram @newneo.br.</p>' +
-    '<p style="color:#8a5a70;font-size:13px">NEWNEO — clientenacadeira.newneo.com.br</p></div>',
+  const html =
+    '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
+    '<body style="margin:0;padding:0;background:#fdf0f5">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fdf0f5;padding:24px 12px">' +
+    '<tr><td align="center">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #f3d3e0;border-radius:24px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">' +
+    '<tr><td style="background:linear-gradient(135deg,#c73a74,#f06ba8);padding:30px 28px 24px;text-align:center">' +
+    '<div style="font-size:28px;font-weight:bold;color:#ffffff">Cliente na Cadeira 💺</div>' +
+    '<div style="font-size:15px;color:#ffe3ef;margin-top:6px">Compra confirmada — obrigada! 💖</div></td></tr>' +
+    '<tr><td style="padding:26px 28px 4px;font-size:16px;line-height:1.6;color:#3d2030">' +
+    'Seu kit já está liberado. Guarde este e-mail: nele está o seu ' +
+    '<b>código de acesso</b> (de uso único, só seu).</td></tr>' +
+    '<tr><td style="padding:14px 28px 4px" align="center">' +
+    '<div style="background:#fdf0f5;border:2px dashed #f06ba8;border-radius:16px;padding:18px 10px">' +
+    '<div style="font-size:12px;letter-spacing:2px;color:#a05a7c;font-weight:bold">SEU CÓDIGO DE ACESSO</div>' +
+    '<div style="font-size:32px;font-weight:bold;letter-spacing:3px;color:#6d2547;margin-top:6px">' + codigoAcesso + '</div>' +
+    '<div style="font-size:13px;color:#a05a7c;margin-top:6px">Toque e segure no código para copiar</div>' +
+    '</div></td></tr>' +
+    '<tr><td style="padding:20px 28px 4px;font-size:16px;line-height:1.65;color:#3d2030">' +
+    '<b>Primeiro acesso, rapidinho:</b>' +
+    '<ol style="margin:10px 0 0;padding-left:22px">' +
+    '<li>Toque no botão abaixo para abrir seu kit</li>' +
+    '<li>Toque em <b>“Primeiro acesso? Ativar meu kit”</b></li>' +
+    '<li>Informe <b>este e-mail</b>, o <b>código de acesso</b> acima e crie sua senha</li>' +
+    '<li>Pronto — o kit já abre liberado, e seu progresso fica salvo na sua conta</li></ol></td></tr>' +
+    '<tr><td style="padding:22px 28px 8px" align="center">' +
+    '<a href="' + link + '" style="display:inline-block;background:linear-gradient(135deg,#c73a74,#f06ba8);color:#ffffff;font-size:17px;font-weight:bold;text-decoration:none;padding:16px 38px;border-radius:999px">Abrir meu kit 💺</a></td></tr>' +
+    extraHtml +
+    '<tr><td style="padding:14px 28px 26px;font-size:14px;line-height:1.6;color:#8a5a70;text-align:center">' +
+    'Dúvidas? Chama a gente no Instagram ' +
+    '<a href="https://instagram.com/newneo.br" style="color:#c24d84;font-weight:bold;text-decoration:none">@newneo.br</a><br>' +
+    '<span style="font-size:12px">NEWNEO — clientenacadeira.newneo.com.br</span></td></tr>' +
+    '</table></td></tr></table></body></html>';
+  const texto =
     'Cliente na Cadeira — compra confirmada!\n\n' +
-    'Seu código de acesso (uso único): ' + codigoAcesso + '\n\n' +
-    'Primeiro acesso:\n1. Abra ' + link + '\n' +
-    '2. Toque em "Primeiro acesso ou esqueci a senha"\n' +
-    '3. Informe este e-mail e o código de acesso acima\n' +
-    '4. Receba o código de 6 dígitos, crie sua senha e entre\n\n' +
+    'Seu código de acesso (uso único, guarde este e-mail): ' + codigoAcesso + '\n\n' +
+    'Primeiro acesso, rapidinho:\n' +
+    '1. Abra ' + link + '\n' +
+    '2. Toque em "Primeiro acesso? Ativar meu kit"\n' +
+    '3. Informe este e-mail, o código de acesso acima e crie sua senha\n' +
+    '4. Pronto — o kit já abre liberado\n\n' +
     (combo ? 'Seu combo inclui os Prompts Ilimitados do Estúdio NEWNEO; se ainda não recebeu esse acesso, fale com @newneo.br.\n\n' : '') +
-    'Guarde este e-mail. Dúvidas? Instagram @newneo.br.');
+    'Dúvidas? Instagram @newneo.br.\nNEWNEO — clientenacadeira.newneo.com.br';
+  await enviarEmail(email, 'Compra confirmada! Seu acesso ao Cliente na Cadeira 💺', html, texto);
 }
 
 /* ---------- InfinitePay (Checkout Integrado) ----------
    Webhook NAO tem assinatura: liberacao so apos payment_check paid:true.
    Handle e chave somente via env (INFINITEPAY_HANDLE / INFINITEPAY_API_KEY). */
 const PLANOS = {
-  kit: { valorCentavos: 100, descricao: 'Cliente na Cadeira — Kit Completo (TESTE)' }, // TEMPORARIO teste R$1, voltar 2700
+  kit: { valorCentavos: 2700, descricao: 'Cliente na Cadeira — Kit Completo' },
   combo: { valorCentavos: 3690, descricao: 'Cliente na Cadeira + Prompts Ilimitados' },
 };
 function infinitepayHeaders() {

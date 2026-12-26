@@ -198,6 +198,16 @@
     background: linear-gradient(135deg,#c73a74,#f06ba8); color: #fff;
     font-size: 16px; font-weight: 700; cursor: pointer; }
   .cnc-btn:disabled { opacity: .55; }
+  .cnc-btn-destaque { width: 100%; margin-top: 22px; padding: 17px; border: 0; border-radius: 14px;
+    background: linear-gradient(135deg,#c73a74,#f06ba8); color: #fff;
+    font-size: 17px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 10px 26px rgba(199,58,116,.35); }
+  .cnc-btn-destaque small { display: block; font-size: 13px; font-weight: 600; opacity: .92; margin-top: 3px; }
+  .cnc-divisor { display: flex; align-items: center; gap: 12px; margin: 22px 0 2px;
+    color: #a05a7c; font-size: 13px; font-weight: 600; }
+  .cnc-divisor::before, .cnc-divisor::after { content: ''; flex: 1; height: 1px; background: #f0c9da; }
+  body.escuro .cnc-divisor { color: #c9a3b5; }
+  body.escuro .cnc-divisor::before, body.escuro .cnc-divisor::after { background: #3d3d45; }
   .cnc-link { display: block; width: 100%; margin-top: 14px; background: none; border: 0;
     color: #c24d84; font-size: 14.5px; font-weight: 600; cursor: pointer; text-align: center;
     text-decoration: none; }
@@ -246,25 +256,37 @@
       <input id="cnc-senha" type="password" autocomplete="current-password" placeholder="Sua senha">
       <button type="button" class="cnc-btn" id="cnc-btn-entrar">Entrar</button>
       <p class="cnc-erro" id="cnc-erro-entrar"></p>
-      <button type="button" class="cnc-link" id="cnc-ir-codigo">Primeiro acesso ou esqueci a senha — receber código por e-mail</button>
+      <div class="cnc-divisor">comprou o kit e é sua primeira vez?</div>
+      <button type="button" class="cnc-btn-destaque" id="cnc-ir-primeiro">💺 Primeiro acesso? Ativar meu kit<small>use o código de acesso que chegou no seu e-mail</small></button>
+      <button type="button" class="cnc-link" id="cnc-ir-codigo">Esqueci a senha</button>
+    </div>
+
+    <div class="cnc-tela" id="cnc-tela-primeiro">
+      <p><b>Primeiro acesso 💺</b> Informe o e-mail da compra e o código de acesso que chegou nele, crie sua senha e entre — o kit já abre liberado.</p>
+      <label for="cnc-email3">Seu e-mail (o da compra)</label>
+      <input id="cnc-email3" type="email" autocomplete="email" placeholder="voce@email.com">
+      <label for="cnc-codigo-acesso-cadastro">Código de acesso da compra</label>
+      <input id="cnc-codigo-acesso-cadastro" autocomplete="off" placeholder="CC-XXXX-XXXX" style="text-transform:uppercase">
+      <label for="cnc-nome">Seu nome (opcional)</label>
+      <input id="cnc-nome" autocomplete="name" placeholder="Ex.: Ana">
+      <label for="cnc-senha-primeiro">Crie sua senha (mín. 10 caracteres)</label>
+      <input id="cnc-senha-primeiro" type="password" autocomplete="new-password" placeholder="Senha nova">
+      <button type="button" class="cnc-btn-destaque" id="cnc-btn-primeiro">Ativar meu kit e entrar</button>
+      <p class="cnc-erro" id="cnc-erro-primeiro"></p>
+      <button type="button" class="cnc-link" id="cnc-voltar-entrar2">Já tenho conta — voltar</button>
     </div>
 
     <div class="cnc-tela" id="cnc-tela-codigo">
-      <p>Te mando um código de 6 dígitos por e-mail. Com ele você cria (ou troca) sua senha. Confira também a caixa de spam.</p>
+      <p><b>Esqueci a senha</b> Te mando um código de 6 dígitos por e-mail para você criar uma senha nova. Confira também a caixa de spam.</p>
       <label for="cnc-email2">Seu e-mail</label>
       <input id="cnc-email2" type="email" autocomplete="email" placeholder="voce@email.com">
-      <label for="cnc-codigo-acesso-cadastro">Código de acesso da compra (primeiro acesso)</label>
-      <input id="cnc-codigo-acesso-cadastro" autocomplete="off" placeholder="CC-XXXX-XXXX" style="text-transform:uppercase">
-      <p style="font-size:13px;margin:6px 0 0">Ele chegou no e-mail de confirmação da compra. Se você já tem conta e só esqueceu a senha, pode deixar em branco.</p>
       <button type="button" class="cnc-btn" id="cnc-btn-pedir-codigo">Receber código por e-mail</button>
       <p class="cnc-ok" id="cnc-ok-codigo"></p>
       <label for="cnc-codigo">Código de 6 dígitos</label>
       <input id="cnc-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
-      <label for="cnc-nome">Seu nome (opcional)</label>
-      <input id="cnc-nome" autocomplete="name" placeholder="Ex.: Ana">
-      <label for="cnc-nova-senha">Crie sua senha (mín. 10 caracteres)</label>
+      <label for="cnc-nova-senha">Crie sua nova senha (mín. 10 caracteres)</label>
       <input id="cnc-nova-senha" type="password" autocomplete="new-password" placeholder="Senha nova">
-      <button type="button" class="cnc-btn" id="cnc-btn-codigo">Entrar com o código</button>
+      <button type="button" class="cnc-btn" id="cnc-btn-codigo">Trocar a senha e entrar</button>
       <p class="cnc-erro" id="cnc-erro-codigo"></p>
       <button type="button" class="cnc-link" id="cnc-voltar-entrar">Já tenho senha — voltar</button>
     </div>
@@ -1359,7 +1381,7 @@ try { (function () {
 
   /* ---------- telas do gate ---------- */
   function mostrarTela(nome) {
-    ['carregando', 'entrar', 'codigo', 'ativar'].forEach(function (t) {
+    ['carregando', 'entrar', 'primeiro', 'codigo', 'ativar'].forEach(function (t) {
       var el = $('cnc-tela-' + t);
       if (el) el.classList.toggle('ativa', t === nome);
     });
@@ -1398,13 +1420,30 @@ try { (function () {
       })
       .catch(function () { ocupado(btn, false); erro('cnc-erro-entrar', 'Sem conexão. Confira a internet e tente de novo.'); });
   });
+  $('cnc-ir-primeiro').addEventListener('click', function () {
+    $('cnc-email3').value = $('cnc-email').value; mostrarTela('primeiro');
+  });
   $('cnc-ir-codigo').addEventListener('click', function () {
     $('cnc-email2').value = $('cnc-email').value; mostrarTela('codigo');
+  });
+  $('cnc-voltar-entrar2').addEventListener('click', function () { mostrarTela('entrar'); });
+  $('cnc-btn-primeiro').addEventListener('click', function () {
+    var btn = this; ocupado(btn, true); erro('cnc-erro-primeiro', '');
+    api('POST', '/api/auth/primeiro-acesso', {
+      email: $('cnc-email3').value,
+      codigoAcesso: $('cnc-codigo-acesso-cadastro').value,
+      nome: $('cnc-nome').value,
+      novaSenha: $('cnc-senha-primeiro').value
+    }).then(function (r) {
+      ocupado(btn, false);
+      if (r.status === 200) depoisDoLogin(r.j);
+      else erro('cnc-erro-primeiro', r.j.erro || 'Não consegui ativar. Confira os dados e tente de novo.');
+    }).catch(function () { ocupado(btn, false); erro('cnc-erro-primeiro', 'Sem conexão. Confira a internet e tente de novo.'); });
   });
   $('cnc-voltar-entrar').addEventListener('click', function () { mostrarTela('entrar'); });
   $('cnc-btn-pedir-codigo').addEventListener('click', function () {
     var btn = this; ocupado(btn, true); erro('cnc-erro-codigo', ''); $('cnc-ok-codigo').textContent = '';
-    api('POST', '/api/auth/codigo', { email: $('cnc-email2').value, codigoAcesso: $('cnc-codigo-acesso-cadastro').value })
+    api('POST', '/api/auth/codigo', { email: $('cnc-email2').value })
       .then(function (r) {
         ocupado(btn, false);
         if (r.status === 200) $('cnc-ok-codigo').textContent = 'Código enviado! Confira seu e-mail (e o spam).';
@@ -1416,8 +1455,7 @@ try { (function () {
     var btn = this; ocupado(btn, true); erro('cnc-erro-codigo', '');
     api('POST', '/api/auth/entrar', {
       email: $('cnc-email2').value, codigo: $('cnc-codigo').value.trim(),
-      novaSenha: $('cnc-nova-senha').value, nome: $('cnc-nome').value,
-      codigoAcesso: $('cnc-codigo-acesso-cadastro').value
+      novaSenha: $('cnc-nova-senha').value
     }).then(function (r) {
       ocupado(btn, false);
       if (r.status === 200) depoisDoLogin(r.j);
