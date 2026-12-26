@@ -285,7 +285,7 @@ async function enviarEntregaEmail(email, codigoAcesso, plano) {
    Webhook NAO tem assinatura: liberacao so apos payment_check paid:true.
    Handle e chave somente via env (INFINITEPAY_HANDLE / INFINITEPAY_API_KEY). */
 const PLANOS = {
-  kit: { valorCentavos: 2700, descricao: 'Cliente na Cadeira — Kit Completo' },
+  kit: { valorCentavos: 100, descricao: 'Cliente na Cadeira — Kit Completo (TESTE)' }, // TEMPORARIO teste R$1, voltar 2700
   combo: { valorCentavos: 3690, descricao: 'Cliente na Cadeira + Prompts Ilimitados' },
 };
 function infinitepayHeaders() {
