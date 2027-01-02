@@ -1,0 +1,1 @@
+{"rewrites":[{"destination":"/api/admin-hub?rota=:rota","source":"/api/admin-hub/:rota"}]}
